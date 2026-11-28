@@ -25,13 +25,13 @@ export function useImageUrl(id: string | null | undefined) {
   return url
 }
 
-// [Verlauf hell, Verlauf dunkel, Linien/Initiale] – Zitrone, Lavendel, Nacht
+// [Verlauf hell, Verlauf dunkel, Linien/Initiale] – Salbei, Tomate, Elfenbein, Waldgrün, Ocker
 const PALETTES = [
-  ['#fff6b8', '#ffe14d', '#15131c'],
-  ['#f1ecfe', '#c9bcf6', '#4b3ba8'],
-  ['#fff8cf', '#e6ddfb', '#5a48c4'],
-  ['#2b2738', '#15131c', '#ffe14d'],
-  ['#fffbe3', '#f3e27a', '#6e5bcf'],
+  ['#c4d6b8', '#a2bd93', '#3f5636'],
+  ['#f6d9d2', '#e9a397', '#a8281f'],
+  ['#f7f4ea', '#e3ddca', '#5c5b55'],
+  ['#55684b', '#2f3b2a', '#e8efe1'],
+  ['#f3e3bf', '#dcbb7c', '#7a5717'],
 ]
 function hash(s: string) {
   let h = 0
@@ -56,7 +56,7 @@ export function CoverArt({ imageId, title, className }: { imageId?: string | nul
         <circle cx="82" cy="18" r="18" fill="none" stroke={p[2]} strokeWidth="0.4" />
         <path d="M0 78 Q 25 68 50 80 T 100 76" fill="none" stroke={p[2]} strokeWidth="0.6" />
       </svg>
-      <span className="relative font-serif text-5xl font-semibold" style={{ color: p[2] }}>
+      <span className="relative font-serif text-6xl" style={{ color: p[2] }}>
         {initial}
       </span>
     </div>

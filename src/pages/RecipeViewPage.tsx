@@ -75,16 +75,28 @@ export function RecipeViewPage() {
       </div>
 
       <div className="relative -mt-8 rounded-t-[2rem] bg-bg px-5 pt-7 pb-10">
-        <h1 className="text-[2.1rem] leading-[1.15] font-semibold">{recipe.title}</h1>
+        {recipe.categoryIds.length > 0 && (
+          <p className="eyebrow mb-2">
+            —{' '}
+            {categories
+              .filter((c) => recipe.categoryIds.includes(c.id))
+              .map((c) => c.name)
+              .join(' · ')}
+          </p>
+        )}
+        <h1 className="text-[2.75rem] leading-[1.02]">{recipe.title}</h1>
         {recipe.description && <p className="mt-2 text-lg text-ink-soft">{recipe.description}</p>}
 
         <div className="mt-5 flex flex-wrap gap-2 text-sm">
           {total > 0 && (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3.5 py-2 shadow-soft">
-              <Clock size={16} className="text-accent" /> {formatMinutes(total)}
+            <span className="inline-flex flex-col items-center justify-center rounded-xl bg-ink px-3.5 py-1.5 text-bg">
+              <span className="inline-flex items-center gap-1 font-semibold">
+                <Clock size={14} /> {formatMinutes(total)}
+              </span>
+              <span className="text-[0.65rem] font-semibold tracking-[0.12em] uppercase opacity-75">gesamt</span>
             </span>
           )}
-          {recipe.prepTimeMin ? <MetaPill label="Vorb." value={formatMinutes(recipe.prepTimeMin)} ai={aiField('prepTimeMin')} /> : null}
+          {recipe.prepTimeMin ? <MetaPill label="Vorbereitung" value={formatMinutes(recipe.prepTimeMin)} ai={aiField('prepTimeMin')} /> : null}
           {recipe.cookTimeMin ? <MetaPill label="Garen" value={formatMinutes(recipe.cookTimeMin)} ai={aiField('cookTimeMin')} /> : null}
           {recipe.restTimeMin ? <MetaPill label="Ruhen" value={formatMinutes(recipe.restTimeMin)} ai={aiField('restTimeMin')} /> : null}
         </div>
@@ -98,21 +110,6 @@ export function RecipeViewPage() {
           )}
         </div>
 
-        {recipe.categoryIds.length > 0 && (
-          <div className="mt-4 flex flex-wrap gap-1.5">
-            {categories
-              .filter((c) => recipe.categoryIds.includes(c.id))
-              .map((c) => (
-                <button
-                  key={c.id}
-                  onClick={() => navigate(`/?cat=${encodeURIComponent(c.id)}`)}
-                  className="rounded-full bg-accent-soft px-3 py-1 text-sm font-medium text-accent"
-                >
-                  {c.name}
-                </button>
-              ))}
-          </div>
-        )}
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-[var(--radius-card)] bg-surface px-3 py-2 shadow-soft">
           <StarRating value={recipe.rating} onChange={(rating) => repos.recipes.update(recipe.id, { rating })} />
@@ -219,8 +216,11 @@ export function RecipeViewPage() {
 
 function MetaPill({ label, value, ai }: { label: string; value: string; ai?: boolean }) {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-ink-soft">
-      {label} <span className={cx('font-medium text-ink', ai && 'ai-mark')} title={ai ? 'Von der KI ergänzt' : undefined}>{value}</span>
+    <span className="inline-flex flex-col items-center justify-center rounded-xl bg-surface-2 px-3.5 py-1.5">
+      <span className={cx('font-semibold text-ink', ai && 'ai-mark')} title={ai ? 'Von der KI ergänzt' : undefined}>
+        {value}
+      </span>
+      <span className="text-[0.65rem] font-semibold tracking-[0.12em] text-ink-soft uppercase">{label}</span>
     </span>
   )
 }

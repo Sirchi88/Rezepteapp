@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { BookOpen, Heart, Plus, Search, SearchX, X } from 'lucide-react'
+import { BookOpen, Heart, Plus, Search, SearchX, ShoppingBasket, X } from 'lucide-react'
 import { useCategories, useRecipes } from '@/hooks/data'
 import { PageHeader } from '@/components/Layout'
 import { RecipeCard } from '@/components/RecipeCard'
@@ -57,10 +57,10 @@ export function CollectionPage() {
   if (recipes && recipes.length === 0) {
     return (
       <>
-        <PageHeader title="Meine Rezepte" />
+        <PageHeader eyebrow="Meine Küche" title="Meine Rezepte" />
         <EmptyState icon={<BookOpen size={34} />} title="Noch leer hier">
           <p className="mb-6">Leg dein erstes Rezept an – abtippen, fotografieren oder einfach erzählen.</p>
-          <Link to="/add" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-6 font-medium text-primary-ink shadow-soft">
+          <Link to="/add" className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-primary px-5 text-[0.95rem] font-medium text-primary-ink shadow-soft">
             <Plus size={20} /> Rezept hinzufügen
           </Link>
         </EmptyState>
@@ -70,12 +70,9 @@ export function CollectionPage() {
 
   return (
     <>
-      <PageHeader
-        title="Meine Rezepte"
-        subtitle={recipes ? `${recipes.length} ${recipes.length === 1 ? 'Rezept' : 'Rezepte'} in deiner Sammlung` : undefined}
-      />
+      <CollectionHero count={recipes?.length ?? 0} favorites={recipes?.filter((r) => r.favorite).length ?? 0} />
       <div className="sticky top-0 z-10 bg-bg/92 pt-safe backdrop-blur-md">
-        <div className="mx-auto max-w-2xl px-5 pt-2 pb-3">
+        <div className="mx-auto max-w-2xl px-5 pt-3 pb-3">
           <div className="relative">
             <Search size={20} className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-ink-faint" />
             <input
@@ -156,12 +153,37 @@ export function CollectionPage() {
             Versuch es mit einem anderen Begriff oder weniger Filtern.
           </EmptyState>
         )}
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3">
           {results.map((h) => (
             <RecipeCard key={h.recipe.id} recipe={h.recipe} matched={q.trim() ? h.matchedIngredients : undefined} />
           ))}
         </div>
       </div>
     </>
+  )
+}
+
+/** Salbeigrüne Titelfläche im Trattoria-Stil */
+function CollectionHero({ count, favorites }: { count: number; favorites: number }) {
+  return (
+    <div className="pt-safe mx-auto max-w-2xl px-4 pt-4">
+      <section className="overflow-hidden rounded-[1.5rem] bg-sage px-5 pt-5 pb-5 text-sage-ink sm:px-7 sm:pt-7">
+        <p className="eyebrow mb-3 !text-sage-ink/85">— Meine Küche · {count} {count === 1 ? 'Rezept' : 'Rezepte'}</p>
+        <h1 className="text-[2.35rem] leading-[1.02] sm:text-[3.2rem]">
+          Rezepte, die man <span className="accent-underline">gern</span> kocht.
+        </h1>
+        <p className="mt-3 max-w-md text-[0.9rem] opacity-90">
+          Fotografieren, erzählen oder abtippen{favorites ? ` · ${favorites} Lieblinge` : ''}.
+        </p>
+        <div className="mt-4 flex flex-wrap gap-2.5">
+          <Link to="/add" className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-primary px-5 text-[0.95rem] font-medium text-primary-ink shadow-soft transition hover:bg-primary-hover active:scale-[0.98]">
+            <Plus size={18} /> Neues Rezept
+          </Link>
+          <Link to="/shopping" className="inline-flex min-h-11 items-center gap-1.5 rounded-full border-[1.5px] border-sage-ink/70 px-4 text-[0.95rem] font-medium transition hover:bg-white/10 active:scale-[0.98]">
+            <ShoppingBasket size={17} /> Einkauf
+          </Link>
+        </div>
+      </section>
+    </div>
   )
 }

@@ -143,7 +143,7 @@ export function Chip({
 export function SectionTitle({ children, action }: { children: ReactNode; action?: ReactNode }) {
   return (
     <div className="mb-3 flex items-center justify-between gap-3">
-      <h2 className="text-[1.375rem] font-semibold">{children}</h2>
+      <h2 className="text-[2rem] leading-none">{children}</h2>
       {action}
     </div>
   )
@@ -153,7 +153,7 @@ export function EmptyState({ icon, title, children }: { icon: ReactNode; title: 
   return (
     <div className="mx-auto flex max-w-sm flex-col items-center px-6 py-14 text-center">
       <div className="mb-4 flex size-20 items-center justify-center rounded-full bg-accent-soft text-accent">{icon}</div>
-      <h2 className="mb-2 text-2xl font-semibold">{title}</h2>
+      <h2 className="mb-2 text-[2.1rem]">{title}</h2>
       <div className="text-ink-soft">{children}</div>
     </div>
   )
