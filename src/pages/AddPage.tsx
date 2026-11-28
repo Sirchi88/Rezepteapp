@@ -22,7 +22,7 @@ function Option({
     <>
       <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-accent-soft text-accent">{icon}</span>
       <span className="min-w-0 flex-1">
-        <span className="block font-serif text-xl font-semibold">{title}</span>
+        <span className="font-display block text-lg">{title}</span>
         <span className="block text-ink-soft">{text}</span>
         {disabled && <span className="mt-1 inline-block rounded-full bg-surface-2 px-2.5 py-0.5 text-xs font-medium text-ink-faint">{disabled}</span>}
       </span>

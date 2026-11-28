@@ -36,7 +36,7 @@ export function ConfirmSheet({
       className="m-0 mt-auto w-full max-w-none bg-transparent p-0 backdrop:bg-[rgb(30_20_12/0.45)] sm:m-auto sm:max-w-md"
     >
       <div className="pb-safe rounded-t-[1.75rem] bg-surface p-6 text-ink shadow-lift sm:rounded-[1.75rem]">
-        <h2 className="mb-2 text-2xl font-semibold">{title}</h2>
+        <h2 className="mb-2 text-[1.5rem]">{title}</h2>
         {message && <p className="mb-6 text-ink-soft">{message}</p>}
         <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
           <Button variant="secondary" onClick={onCancel}>

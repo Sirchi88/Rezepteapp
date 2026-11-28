@@ -49,7 +49,7 @@ export function RecipeEditor({ value: r, onChange, showErrors, coverExtra }: Pro
             value={r.title}
             onChange={(e) => set({ title: e.target.value })}
             placeholder="z. B. Omas Apfelkuchen"
-            className={cx('font-serif text-xl font-semibold', showErrors && !r.title.trim() && 'border-danger')}
+            className={cx('font-display text-xl', showErrors && !r.title.trim() && 'border-danger')}
             autoComplete="off"
             ai={isAiField(r, 'title')}
           />
@@ -343,7 +343,7 @@ function StepRow({
     <li>
       <Card className="p-4">
         <div className="mb-2 flex items-center gap-2">
-          <span className="flex size-9 items-center justify-center rounded-full bg-accent-soft font-serif text-lg font-semibold text-accent">
+          <span className="flex size-9 items-center justify-center rounded-full bg-accent-soft font-display text-base text-accent">
             {index + 1}
           </span>
           {step.origin === 'ai' && <AiBadge />}

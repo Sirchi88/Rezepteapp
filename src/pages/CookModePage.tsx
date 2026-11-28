@@ -76,7 +76,7 @@ export function CookModePage() {
           <X size={24} />
         </IconButton>
         <div className="min-w-0 flex-1">
-          <p className="truncate font-serif text-lg font-semibold">{recipe.title}</p>
+          <p className="font-display truncate text-[1.05rem]">{recipe.title}</p>
           <div className="mt-1 flex gap-1" aria-hidden>
             {Array.from({ length: total }, (_, i) => (
               <span key={i} className={cx('h-1.5 flex-1 rounded-full transition', i <= page ? 'bg-accent' : 'bg-line')} />
@@ -101,7 +101,7 @@ export function CookModePage() {
           {page === 0 && (
             <>
               <p className="mb-2 text-lg font-medium text-accent">Alles bereit?</p>
-              <h1 className="mb-6 text-4xl font-semibold">Zutaten</h1>
+              <h1 className="mb-6 text-[2.6rem]">Zutaten</h1>
               <ul className="space-y-1 text-[1.45rem] leading-snug">
                 {recipe.ingredients.map((i) => (
                   <CheckIngredient key={i.id} ing={i} factor={factor} />
@@ -149,7 +149,7 @@ export function CookModePage() {
               <span className="mb-6 flex size-24 items-center justify-center rounded-full bg-accent-soft text-accent">
                 <ChefHat size={44} />
               </span>
-              <h1 className="mb-3 text-4xl font-semibold">Guten Appetit!</h1>
+              <h1 className="mb-3 text-[2.6rem]">Guten Appetit!</h1>
               <p className="mb-8 text-xl text-ink-soft">Fertig gekocht.</p>
               <Button
                 className="min-h-14 px-8 text-lg"

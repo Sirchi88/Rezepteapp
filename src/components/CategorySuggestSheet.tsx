@@ -37,7 +37,7 @@ export function CategorySuggestSheet({
       className="m-0 mt-auto w-full max-w-none bg-transparent p-0 backdrop:bg-[rgb(30_20_12/0.45)] sm:m-auto sm:max-w-md"
     >
       <div className="pb-safe rounded-t-[1.75rem] bg-surface p-6 text-ink shadow-lift sm:rounded-[1.75rem]">
-        <h2 className="mb-1 flex items-center gap-2 text-2xl font-semibold">
+        <h2 className="mb-1 flex items-center gap-2 text-[1.5rem]">
           <Sparkles size={22} className="text-ai" /> Kategorien
         </h2>
         {loading ? (

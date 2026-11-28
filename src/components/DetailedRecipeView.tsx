@@ -78,7 +78,7 @@ export function DetailedRecipeView({ recipe, factor = 1, hasImageKey }: { recipe
                   <Illustration step={s} state={states.get(s.id)} hasKey={hasImageKey} onRegenerate={() => enqueueIllustration(recipe.id, s.id)} />
                   <div className="p-5">
                     <div className="mb-3 flex items-center gap-3">
-                      <span className="flex size-10 items-center justify-center rounded-full bg-accent font-serif text-xl font-semibold text-accent-ink">{idx + 1}</span>
+                      <span className="flex size-10 items-center justify-center rounded-full bg-accent font-display text-lg text-accent-ink">{idx + 1}</span>
                       <span className="text-sm font-medium text-ink-faint">
                         Schritt {idx + 1} von {recipe.steps.length}
                       </span>

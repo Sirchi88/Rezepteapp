@@ -23,7 +23,7 @@ export function Sheet({ open, onClose, title, children, footer }: { open: boolea
     >
       <div className="pb-safe flex max-h-[92dvh] flex-col rounded-t-[1.75rem] bg-surface text-ink shadow-lift sm:rounded-[1.75rem]">
         <div className="flex items-center gap-2 px-6 pt-5 pb-3">
-          <h2 className="flex-1 text-2xl font-semibold">{title}</h2>
+          <h2 className="flex-1 text-[1.5rem]">{title}</h2>
           <IconButton label="Schließen" onClick={onClose} className="-mr-2">
             <X size={22} />
           </IconButton>
