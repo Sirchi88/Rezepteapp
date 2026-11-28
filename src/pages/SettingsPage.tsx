@@ -1,0 +1,121 @@
+import { useState, type ReactNode } from 'react'
+import { Eye, EyeOff, KeyRound } from 'lucide-react'
+import { repos } from '@/data'
+import { useSettings } from '@/hooks/data'
+import type { AppSettings } from '@/domain/types'
+import { PageHeader } from '@/components/Layout'
+import { Card, IconButton, Label, Stepper, TextInput, cx } from '@/components/ui'
+import { Toggle } from '@/components/Toggle'
+
+function Section({ title, children, hint }: { title: string; children: ReactNode; hint?: string }) {
+  return (
+    <section>
+      <h2 className="mb-1 px-1 text-xl font-semibold">{title}</h2>
+      {hint && <p className="mb-3 px-1 text-sm text-ink-soft">{hint}</p>}
+      <Card className="p-5">{children}</Card>
+    </section>
+  )
+}
+
+function SecretField({ id, label, value, onSave, placeholder }: { id: string; label: string; value: string; onSave: (v: string) => void; placeholder: string }) {
+  const [show, setShow] = useState(false)
+  return (
+    <div>
+      <Label htmlFor={id} hint={value ? 'gespeichert' : 'nicht gesetzt'}>
+        {label}
+      </Label>
+      <div className="flex gap-2">
+        <TextInput
+          id={id}
+          type={show ? 'text' : 'password'}
+          autoComplete="off"
+          spellCheck={false}
+          defaultValue={value}
+          key={value}
+          placeholder={placeholder}
+          onBlur={(e) => e.target.value !== value && onSave(e.target.value.trim())}
+          className="font-mono text-sm"
+        />
+        <IconButton label={show ? 'Verbergen' : 'Anzeigen'} onClick={() => setShow((s) => !s)}>
+          {show ? <EyeOff size={20} /> : <Eye size={20} />}
+        </IconButton>
+      </div>
+    </div>
+  )
+}
+
+export function SettingsPage() {
+  const s = useSettings()
+  const update = (patch: Partial<AppSettings>) => repos.settings.update(patch)
+
+  return (
+    <>
+      <PageHeader title="Einstellungen" />
+      <div className="mx-auto max-w-2xl space-y-8 px-5 pb-8">
+        <Section title="Ansicht & Kochen">
+          <div className="space-y-5">
+            <div>
+              <Label>Standard-Ansicht für Rezepte</Label>
+              <div className="grid grid-cols-2 rounded-full bg-surface-2 p-1">
+                {(
+                  [
+                    ['simple', 'Einfach'],
+                    ['detailed', 'Detailliert'],
+                  ] as const
+                ).map(([m, l]) => (
+                  <button
+                    key={m}
+                    onClick={() => update({ defaultViewMode: m })}
+                    className={cx('min-h-11 rounded-full text-sm font-semibold transition', s.defaultViewMode === m ? 'bg-surface shadow-soft' : 'text-ink-soft')}
+                  >
+                    {l}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="flex items-center justify-between gap-4">
+              <div>
+                <span className="block font-medium">Standard-Portionen</span>
+                <span className="block text-sm text-ink-soft">für neue Rezepte</span>
+              </div>
+              <Stepper label="Standard-Portionen" value={s.defaultServings} onChange={(defaultServings) => update({ defaultServings })} />
+            </div>
+            <div className="border-t border-line pt-2">
+              <Toggle
+                label="Zusatztipps der KI"
+                description="Passende Tipps zum Rezept als Karten anzeigen."
+                checked={s.tipsEnabled}
+                onChange={(tipsEnabled) => update({ tipsEnabled })}
+              />
+            </div>
+          </div>
+        </Section>
+
+        <Section
+          title="KI-Zugänge"
+          hint="Die Schlüssel werden nur auf diesem Gerät gespeichert und direkt vom Browser an den jeweiligen Anbieter geschickt."
+        >
+          <div className="space-y-5">
+            <div className="flex items-start gap-3 rounded-2xl bg-surface-2 p-3 text-sm text-ink-soft">
+              <KeyRound size={18} className="mt-0.5 shrink-0 text-accent" />
+              Claude übernimmt Texte & Bilderkennung, der Bild-Anbieter zeichnet die Illustrationen.
+            </div>
+            <SecretField id="claude" label="Claude API-Key" placeholder="sk-ant-…" value={s.claudeApiKey} onSave={(claudeApiKey) => update({ claudeApiKey })} />
+            <SecretField id="img" label="Bildgenerierung (OpenAI) API-Key" placeholder="sk-…" value={s.imageApiKey} onSave={(imageApiKey) => update({ imageApiKey })} />
+            <SecretField
+              id="whisper"
+              label="Whisper API-Key (Fallback Spracheingabe)"
+              placeholder="leer = Bild-Key verwenden"
+              value={s.whisperApiKey}
+              onSave={(whisperApiKey) => update({ whisperApiKey })}
+            />
+          </div>
+        </Section>
+
+        <Section title="Kategorien">
+          <p className="text-ink-soft">Kategorien verwalten folgt in Etappe 2.</p>
+        </Section>
+      </div>
+    </>
+  )
+}

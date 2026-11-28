@@ -1,0 +1,32 @@
+import { Outlet, useLocation } from 'react-router-dom'
+import { BottomNav } from './BottomNav'
+
+/** Routen ohne Bottom-Navigation (eigene Aktionsleiste bzw. Vollbild) */
+const HIDE_NAV = [/^\/recipe\/new/, /^\/recipe\/[^/]+\/edit/, /^\/recipe\/[^/]+\/cook/]
+
+export function Layout() {
+  const { pathname } = useLocation()
+  const showNav = !HIDE_NAV.some((re) => re.test(pathname))
+  return (
+    <div className="min-h-dvh">
+      <main className={showNav ? 'pb-24' : ''}>
+        <Outlet />
+      </main>
+      {showNav && <BottomNav />}
+    </div>
+  )
+}
+
+export function PageHeader({ title, subtitle, action }: { title: string; subtitle?: string; action?: React.ReactNode }) {
+  return (
+    <header className="pt-safe mx-auto max-w-2xl px-5 pt-8 pb-4">
+      <div className="flex items-end justify-between gap-4">
+        <div>
+          <h1 className="text-[2.1rem] leading-tight font-semibold">{title}</h1>
+          {subtitle && <p className="mt-1 text-ink-soft">{subtitle}</p>}
+        </div>
+        {action}
+      </div>
+    </header>
+  )
+}

@@ -1,0 +1,27 @@
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { Layout } from './components/Layout'
+import { CollectionPage } from './pages/CollectionPage'
+import { AddPage } from './pages/AddPage'
+import { RecipeEditorPage } from './pages/RecipeEditorPage'
+import { RecipeViewPage } from './pages/RecipeViewPage'
+import { ShoppingPage } from './pages/ShoppingPage'
+import { SettingsPage } from './pages/SettingsPage'
+
+export function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<CollectionPage />} />
+          <Route path="add" element={<AddPage />} />
+          <Route path="recipe/new" element={<RecipeEditorPage />} />
+          <Route path="recipe/:id" element={<RecipeViewPage />} />
+          <Route path="recipe/:id/edit" element={<RecipeEditorPage />} />
+          <Route path="shopping" element={<ShoppingPage />} />
+          <Route path="settings" element={<SettingsPage />} />
+          <Route path="*" element={<CollectionPage />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  )
+}
