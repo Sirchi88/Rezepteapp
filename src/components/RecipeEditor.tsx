@@ -7,11 +7,17 @@ import { detectTimers, formatTimerRange } from '@/lib/timers'
 import { matchIngredients } from '@/lib/ingredientMatch'
 import { AiBadge, Button, Card, Chip, IconButton, Label, SectionTitle, Stepper, TextInput, cx } from './ui'
 import { AutoTextArea } from './AutoTextArea'
+import { CoverPicker } from './CoverPicker'
+import { CategoryPicker } from './RecipeMeta'
+import { useCategories } from '@/hooks/data'
+import type { ReactNode } from 'react'
 
 interface Props {
   value: Recipe
   onChange: (r: Recipe) => void
   showErrors?: boolean
+  /** z. B. Button "KI-Illustration" neben dem Foto-Upload */
+  coverExtra?: ReactNode
 }
 
 function move<T>(arr: T[], from: number, to: number): T[] {
@@ -24,7 +30,8 @@ function move<T>(arr: T[], from: number, to: number): T[] {
 
 const isAiField = (r: Recipe, f: string) => r.ai?.aiFields?.includes(f) ?? false
 
-export function RecipeEditor({ value: r, onChange, showErrors }: Props) {
+export function RecipeEditor({ value: r, onChange, showErrors, coverExtra }: Props) {
+  const categories = useCategories() ?? []
   const set = (patch: Partial<Recipe>) => {
     // Bearbeitet die Nutzerin ein von der KI ergänztes Feld, entfällt die Markierung
     const touched = Object.keys(patch)
@@ -117,6 +124,29 @@ export function RecipeEditor({ value: r, onChange, showErrors }: Props) {
               </div>
             </div>
           ))}
+        </div>
+      </Card>
+
+      <Card className="space-y-6 p-5">
+        <div>
+          <Label>Titelbild</Label>
+          <CoverPicker
+            imageId={r.coverImageId}
+            title={r.title}
+            extra={coverExtra}
+            onChange={(coverImageId, coverSource) => set({ coverImageId, coverSource })}
+          />
+        </div>
+        <div>
+          <Label hint={r.ai?.suggestedCategoryIds?.length ? '✦ = Vorschlag der KI' : undefined}>Kategorien</Label>
+          <CategoryPicker
+            categories={categories}
+            selected={r.categoryIds}
+            suggested={r.ai?.suggestedCategoryIds}
+            onToggle={(id) =>
+              set({ categoryIds: r.categoryIds.includes(id) ? r.categoryIds.filter((c) => c !== id) : [...r.categoryIds, id] })
+            }
+          />
         </div>
       </Card>
 

@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { ArrowLeft, Clock, Pencil, Trash2, Users } from 'lucide-react'
+import { ArrowLeft, ChefHat, Clock, Pencil, Trash2, Users } from 'lucide-react'
 import { repos } from '@/data'
-import { useRecipe, useSettings } from '@/hooks/data'
+import { useCategories, useRecipe, useSettings } from '@/hooks/data'
+import { FavoriteButton, StarRating, formatRelativeDate } from '@/components/RecipeMeta'
 import { totalTime } from '@/domain/recipe'
 import type { ViewMode } from '@/domain/types'
 import { formatMinutes } from '@/lib/timers'
@@ -16,6 +17,7 @@ export function RecipeViewPage() {
   const navigate = useNavigate()
   const recipe = useRecipe(id)
   const settings = useSettings()
+  const categories = useCategories() ?? []
   const [mode, setMode] = useState<ViewMode | null>(null)
   const [confirmDelete, setConfirmDelete] = useState(false)
   const viewMode = mode ?? settings.defaultViewMode
@@ -42,6 +44,11 @@ export function RecipeViewPage() {
             <ArrowLeft size={22} />
           </IconButton>
           <div className="flex gap-2">
+            <FavoriteButton
+              active={recipe.favorite}
+              onToggle={() => repos.recipes.update(recipe.id, { favorite: !recipe.favorite })}
+              className="bg-surface/85 shadow-soft backdrop-blur"
+            />
             <IconButton label="Bearbeiten" onClick={() => navigate(`/recipe/${recipe.id}/edit`)} className="bg-surface/85 text-ink shadow-soft backdrop-blur">
               <Pencil size={20} />
             </IconButton>
@@ -68,6 +75,38 @@ export function RecipeViewPage() {
           {recipe.prepTimeMin ? <MetaPill label="Vorb." value={formatMinutes(recipe.prepTimeMin)} /> : null}
           {recipe.cookTimeMin ? <MetaPill label="Garen" value={formatMinutes(recipe.cookTimeMin)} /> : null}
           {recipe.restTimeMin ? <MetaPill label="Ruhen" value={formatMinutes(recipe.restTimeMin)} /> : null}
+        </div>
+
+        {recipe.categoryIds.length > 0 && (
+          <div className="mt-4 flex flex-wrap gap-1.5">
+            {categories
+              .filter((c) => recipe.categoryIds.includes(c.id))
+              .map((c) => (
+                <button
+                  key={c.id}
+                  onClick={() => navigate(`/?cat=${encodeURIComponent(c.id)}`)}
+                  className="rounded-full bg-accent-soft px-3 py-1 text-sm font-medium text-accent"
+                >
+                  {c.name}
+                </button>
+              ))}
+          </div>
+        )}
+
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-[var(--radius-card)] bg-surface px-3 py-2 shadow-soft">
+          <StarRating value={recipe.rating} onChange={(rating) => repos.recipes.update(recipe.id, { rating })} />
+          <div className="flex items-center gap-3 pr-1">
+            <span className="text-sm text-ink-soft">
+              {recipe.lastCookedAt ? `Gekocht ${formatRelativeDate(recipe.lastCookedAt)}` : 'Noch nie gekocht'}
+              {recipe.cookCount > 1 && ` · ${recipe.cookCount}×`}
+            </span>
+            <button
+              onClick={() => repos.recipes.update(recipe.id, { lastCookedAt: new Date().toISOString(), cookCount: recipe.cookCount + 1 })}
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-full border-[1.5px] border-line px-3 text-sm font-medium hover:bg-surface-2"
+            >
+              <ChefHat size={16} /> Heute gekocht
+            </button>
+          </div>
         </div>
 
         <div role="tablist" aria-label="Ansicht" className="mt-7 mb-8 grid grid-cols-2 rounded-full bg-surface-2 p-1">

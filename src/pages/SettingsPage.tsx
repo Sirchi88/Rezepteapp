@@ -6,13 +6,14 @@ import type { AppSettings } from '@/domain/types'
 import { PageHeader } from '@/components/Layout'
 import { Card, IconButton, Label, Stepper, TextInput, cx } from '@/components/ui'
 import { Toggle } from '@/components/Toggle'
+import { CategoryManager } from '@/components/CategoryManager'
 
-function Section({ title, children, hint }: { title: string; children: ReactNode; hint?: string }) {
+function Section({ title, children, hint, tight }: { title: string; children: ReactNode; hint?: string; tight?: boolean }) {
   return (
     <section>
       <h2 className="mb-1 px-1 text-xl font-semibold">{title}</h2>
       {hint && <p className="mb-3 px-1 text-sm text-ink-soft">{hint}</p>}
-      <Card className="p-5">{children}</Card>
+      <Card className={tight ? 'p-3 sm:p-5' : 'p-5'}>{children}</Card>
     </section>
   )
 }
@@ -112,8 +113,8 @@ export function SettingsPage() {
           </div>
         </Section>
 
-        <Section title="Kategorien">
-          <p className="text-ink-soft">Kategorien verwalten folgt in Etappe 2.</p>
+        <Section tight title="Kategorien" hint="Umbenennen durch Antippen des Namens. Die Zahl zeigt, wie viele Rezepte die Kategorie nutzen.">
+          <CategoryManager />
         </Section>
       </div>
     </>

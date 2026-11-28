@@ -71,3 +71,26 @@ describe('matchIngredients', () => {
     expect(matchIngredients('Zucchini in Scheiben schneiden', ings)).toEqual(['d'])
   })
 })
+
+import { searchRecipes, searchTerms } from '../search'
+import { newRecipe } from '@/domain/recipe'
+
+describe('searchRecipes', () => {
+  const mk = (title: string, ings: string[]) => {
+    const r = newRecipe()
+    r.title = title
+    r.ingredients = ings.map((name, i) => ({ id: String(i), quantity: 1, unit: '', name }))
+    return r
+  }
+  const list = [mk('Zucchini-Puffer', ['Zucchini', 'Ei']), mk('Gemüselasagne', ['Zucchinis', 'Tomaten']), mk('Apfelkuchen', ['Äpfel', 'Mehl'])]
+  it('versteht natürliche Fragen', () => {
+    expect(searchTerms('Was kann ich mit Zucchini machen?')).toEqual(['zucchini'])
+    const hits = searchRecipes(list, 'Was kann ich mit Zucchini machen?')
+    expect(hits.map((h) => h.recipe.title)).toEqual(['Zucchini-Puffer', 'Gemüselasagne'])
+    expect(hits[1].matchedIngredients).toEqual(['Zucchinis'])
+  })
+  it('Umlaute egal', () => {
+    expect(searchRecipes(list, 'apfel').map((h) => h.recipe.title)).toEqual(['Apfelkuchen'])
+    expect(searchRecipes(list, 'gemuese').length).toBe(1)
+  })
+})

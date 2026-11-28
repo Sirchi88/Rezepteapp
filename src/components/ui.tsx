@@ -50,7 +50,9 @@ export function IconButton({
       title={label}
       {...rest}
       className={cx(
-        'inline-flex size-12 shrink-0 items-center justify-center rounded-full text-ink-soft transition hover:bg-surface-2 hover:text-ink active:scale-95 disabled:opacity-40',
+        'inline-flex shrink-0 items-center justify-center rounded-full text-ink-soft transition hover:bg-surface-2 hover:text-ink active:scale-95 disabled:opacity-40',
+        // Standardgröße nur, wenn keine eigene angegeben ist
+        !/\bsize-/.test(className ?? '') && 'size-12',
         className,
       )}
     >
