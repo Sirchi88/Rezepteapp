@@ -60,7 +60,7 @@ export function CollectionPage() {
         <PageHeader title="Meine Rezepte" />
         <EmptyState icon={<BookOpen size={34} />} title="Noch leer hier">
           <p className="mb-6">Leg dein erstes Rezept an – abtippen, fotografieren oder einfach erzählen.</p>
-          <Link to="/add" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-accent px-6 font-medium text-accent-ink shadow-soft">
+          <Link to="/add" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-6 font-medium text-primary-ink shadow-soft">
             <Plus size={20} /> Rezept hinzufügen
           </Link>
         </EmptyState>

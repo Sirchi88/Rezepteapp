@@ -177,7 +177,7 @@ export function CookModePage() {
         <button
           onClick={() => go(1)}
           disabled={page === total - 1}
-          className="flex min-h-16 items-center justify-center gap-2 rounded-2xl bg-accent text-lg font-semibold text-accent-ink shadow-soft transition active:scale-[0.98] disabled:opacity-30"
+          className="flex min-h-16 items-center justify-center gap-2 rounded-2xl bg-primary text-lg font-semibold text-primary-ink shadow-soft transition active:scale-[0.98] disabled:opacity-30"
         >
           {page === 0 ? 'Los geht’s' : page === total - 2 ? 'Fertig' : 'Weiter'} <ChevronRight size={26} />
         </button>

@@ -1,72 +1,89 @@
 @import 'tailwindcss';
 
 /* ── Design-Tokens ─────────────────────────────────────────────
-   Warm, wohnlich, Kochbuch-Gefühl. Dark Mode: dunkles Braun statt Schwarz. */
+   Zitronengelb + Nachtschwarz, Lavendel als Akzent.
+   Hell: zitronige Fläche, nachtschwarze Schrift und Haupt-Buttons.
+   Dunkel: nachtschwarze Fläche, zitronengelbe Haupt-Buttons. */
 :root {
-  --bg: #fbf6ee;
-  --bg-deep: #f5ecdf;
-  --surface: #fffdf9;
-  --surface-2: #f3e9da;
-  --ink: #3a2a1f;
-  --ink-soft: #7a6352;
-  --ink-faint: #a8927f;
-  --line: #e9dcc9;
-  --accent: #b65a37;
-  --accent-hover: #a14d2d;
-  --accent-ink: #fffaf5;
-  --accent-soft: #f6e2d6;
-  --ai: #a77a1f;
-  --ai-soft: #f7ecd2;
-  --herb: #5f7d55;
-  --danger: #b23b2e;
-  --shadow-color: 58 42 31;
+  --bg: #fff8d1;
+  --bg-deep: #fff2b3;
+  --surface: #fffef6;
+  --surface-2: #fdf0ad;
+  --ink: #15131c;
+  --ink-soft: #4a4557;
+  --ink-faint: #858095;
+  --line: #ece08f;
+  --primary: #15131c;
+  --primary-hover: #2a2735;
+  --primary-ink: #ffe14d;
+  --lemon: #ffe14d;
+  --accent: #7360d2;
+  --accent-hover: #6150c2;
+  --accent-ink: #ffffff;
+  --accent-soft: #e9e3fc;
+  --ai: #6e5bcf;
+  --ai-soft: #ece7fd;
+  --star: #e3b500;
+  --herb: #4f8a5b;
+  --danger: #c0392b;
+  --shadow-color: 21 19 28;
   color-scheme: light;
 }
 
 /* Dunkel: automatisch nach System – oder fest per data-theme (z. B. im Artifact) */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: #211812;
-    --bg-deep: #1b130e;
-    --surface: #2c2119;
-    --surface-2: #382a20;
-    --ink: #f4e9dc;
-    --ink-soft: #c4ad97;
-    --ink-faint: #8f7a67;
-    --line: #47372b;
-    --accent: #e0805a;
-    --accent-hover: #ea9170;
-    --accent-ink: #26190f;
-    --accent-soft: #4a2c1f;
-    --ai: #e2b65c;
-    --ai-soft: #3f321b;
-    --herb: #9bbb8c;
-    --danger: #ef7b6b;
+    --bg: #0e0d14;
+    --bg-deep: #08070c;
+    --surface: #1a1823;
+    --surface-2: #252231;
+    --ink: #fff8d6;
+    --ink-soft: #c9c3d6;
+    --ink-faint: #8d879c;
+    --line: #322e40;
+    --primary: #ffe14d;
+    --primary-hover: #ffe975;
+    --primary-ink: #0e0d14;
+    --lemon: #ffe14d;
+    --accent: #b9abf7;
+    --accent-hover: #cbc0fa;
+    --accent-ink: #0e0d14;
+    --accent-soft: #2c2645;
+    --ai: #c4b8fa;
+    --ai-soft: #2a2442;
+    --star: #ffe14d;
+    --herb: #8fcf9b;
+    --danger: #ff8a7a;
     --shadow-color: 0 0 0;
     color-scheme: dark;
   }
 }
 
 :root[data-theme='dark'] {
-    --bg: #211812;
-    --bg-deep: #1b130e;
-    --surface: #2c2119;
-    --surface-2: #382a20;
-    --ink: #f4e9dc;
-    --ink-soft: #c4ad97;
-    --ink-faint: #8f7a67;
-    --line: #47372b;
-    --accent: #e0805a;
-    --accent-hover: #ea9170;
-    --accent-ink: #26190f;
-    --accent-soft: #4a2c1f;
-    --ai: #e2b65c;
-    --ai-soft: #3f321b;
-    --herb: #9bbb8c;
-    --danger: #ef7b6b;
+    --bg: #0e0d14;
+    --bg-deep: #08070c;
+    --surface: #1a1823;
+    --surface-2: #252231;
+    --ink: #fff8d6;
+    --ink-soft: #c9c3d6;
+    --ink-faint: #8d879c;
+    --line: #322e40;
+    --primary: #ffe14d;
+    --primary-hover: #ffe975;
+    --primary-ink: #0e0d14;
+    --lemon: #ffe14d;
+    --accent: #b9abf7;
+    --accent-hover: #cbc0fa;
+    --accent-ink: #0e0d14;
+    --accent-soft: #2c2645;
+    --ai: #c4b8fa;
+    --ai-soft: #2a2442;
+    --star: #ffe14d;
+    --herb: #8fcf9b;
+    --danger: #ff8a7a;
     --shadow-color: 0 0 0;
     color-scheme: dark;
-  }
+}
 
 @theme inline {
   --color-bg: var(--bg);
@@ -77,6 +94,11 @@
   --color-ink-soft: var(--ink-soft);
   --color-ink-faint: var(--ink-faint);
   --color-line: var(--line);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-ink: var(--primary-ink);
+  --color-lemon: var(--lemon);
+  --color-star: var(--star);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-accent-ink: var(--accent-ink);

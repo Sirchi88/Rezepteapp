@@ -25,14 +25,14 @@ export function useImageUrl(id: string | null | undefined) {
   return url
 }
 
+// [Verlauf hell, Verlauf dunkel, Linien/Initiale] – Zitrone, Lavendel, Nacht
 const PALETTES = [
-  ['#f3d9c4', '#e7b495', '#b65a37'],
-  ['#e6e1c5', '#c9c08f', '#6f7a43'],
-  ['#f2dfc0', '#e3b86f', '#a7701f'],
-  ['#ead6cf', '#cf9f92', '#8f4a3c'],
-  ['#dfe3d3', '#aebd9c', '#5f7d55'],
+  ['#fff6b8', '#ffe14d', '#15131c'],
+  ['#f1ecfe', '#c9bcf6', '#4b3ba8'],
+  ['#fff8cf', '#e6ddfb', '#5a48c4'],
+  ['#2b2738', '#15131c', '#ffe14d'],
+  ['#fffbe3', '#f3e27a', '#6e5bcf'],
 ]
-
 function hash(s: string) {
   let h = 0
   for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0

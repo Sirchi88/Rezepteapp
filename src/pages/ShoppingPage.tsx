@@ -57,7 +57,7 @@ export function ShoppingPage() {
             className="field flex-1 rounded-full px-5 shadow-soft"
             enterKeyHint="done"
           />
-          <IconButton label="Hinzufügen" type="submit" className="bg-accent text-accent-ink shadow-soft hover:bg-accent-hover hover:text-accent-ink" disabled={!text.trim()}>
+          <IconButton label="Hinzufügen" type="submit" className="bg-primary text-primary-ink shadow-soft hover:bg-primary-hover hover:text-primary-ink" disabled={!text.trim()}>
             <Plus size={24} />
           </IconButton>
         </form>

@@ -30,7 +30,7 @@ export function RecipeCard({ recipe, matched }: { recipe: Recipe; matched?: stri
           )}
           {recipe.rating > 0 && (
             <span className="inline-flex items-center gap-0.5 whitespace-nowrap">
-              <Star size={14} className="fill-ai text-ai" /> {recipe.rating}
+              <Star size={14} className="fill-star text-star" /> {recipe.rating}
             </span>
           )}
         </p>

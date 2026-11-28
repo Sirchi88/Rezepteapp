@@ -26,7 +26,7 @@ export function StarRating({ value, onChange, size = 26 }: { value: number; onCh
     return (
       <span className="inline-flex items-center gap-0.5" aria-label={`${value} von 5 Sternen`}>
         {[1, 2, 3, 4, 5].map((n) => (
-          <Star key={n} size={size} className={n <= value ? 'fill-ai text-ai' : 'text-line'} />
+          <Star key={n} size={size} className={n <= value ? 'fill-star text-star' : 'text-line'} />
         ))}
       </span>
     )
@@ -43,7 +43,7 @@ export function StarRating({ value, onChange, size = 26 }: { value: number; onCh
           onClick={() => onChange(value === n ? 0 : n)}
           className="inline-flex size-11 items-center justify-center rounded-full transition active:scale-90"
         >
-          <Star size={size} className={cx('transition', n <= value ? 'fill-ai text-ai' : 'text-line')} />
+          <Star size={size} className={cx('transition', n <= value ? 'fill-star text-star' : 'text-line')} />
         </button>
       ))}
     </div>
