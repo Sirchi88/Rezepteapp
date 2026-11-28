@@ -18,6 +18,11 @@ Für die KI-Funktionen in der App unter **Einstellungen → KI-Zugänge** hinter
 
 Die Keys liegen nur lokal im Browser (IndexedDB) und gehen direkt an den jeweiligen Anbieter – gedacht für die persönliche Nutzung.
 
+## Veröffentlichen (GitHub Pages)
+Bei jedem Push auf `main` baut `.github/workflows/deploy.yml` die App und veröffentlicht sie unter
+`https://<github-name>.github.io/<repo>/`. Einmalig: **Settings → Pages → Source: „GitHub Actions“**.
+Für anderes Hosting den Unterpfad per `BASE_PATH` setzen (Standard `/`).
+
 ## Funktionen
 - **Erfassen:** manuell, per Foto/Screenshot (mehrere Bilder, auch Handschrift) oder per freiem Diktat – immer mit Prüf-Screen vor dem Speichern
 - **KI-Überarbeitung:** strukturieren, glätten, Fehlendes ergänzen (dezent markiert ✦), Original bleibt erhalten; Zusatztipps als wegwischbare Karten; Kategorie-Vorschläge

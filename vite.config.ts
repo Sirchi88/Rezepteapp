@@ -7,9 +7,11 @@ import { fileURLToPath, URL } from 'node:url'
 
 export default defineConfig(({ mode }) => {
   const demo = mode === 'demo'
+  // Unterpfad fürs Hosting, z. B. BASE_PATH=/Rezepteapp/ für GitHub Pages
+  const base = process.env.BASE_PATH ?? '/'
   return {
   // Demo-Build (z. B. als Artifact): relative Pfade, kein Service Worker
-  base: demo ? './' : '/',
+  base: demo ? './' : base,
   build: demo ? { outDir: 'dist-demo' } : undefined,
   resolve: {
     alias: [
@@ -31,16 +33,16 @@ export default defineConfig(({ mode }) => {
         short_name: 'Rezepte',
         description: 'Deine persönliche Rezeptsammlung – offline, mit KI-Unterstützung.',
         lang: 'de',
-        start_url: '/',
-        scope: '/',
+        start_url: base,
+        scope: base,
         display: 'standalone',
         orientation: 'portrait',
         background_color: '#FBF6EE',
         theme_color: '#FBF6EE',
         categories: ['food', 'lifestyle'],
         shortcuts: [
-          { name: 'Neues Rezept', short_name: 'Neu', url: '/add', icons: [{ src: 'pwa-192.png', sizes: '192x192' }] },
-          { name: 'Einkaufsliste', short_name: 'Einkauf', url: '/shopping', icons: [{ src: 'pwa-192.png', sizes: '192x192' }] },
+          { name: 'Neues Rezept', short_name: 'Neu', url: `${base}add`, icons: [{ src: 'pwa-192.png', sizes: '192x192' }] },
+          { name: 'Einkaufsliste', short_name: 'Einkauf', url: `${base}shopping`, icons: [{ src: 'pwa-192.png', sizes: '192x192' }] },
         ],
         icons: [
           { src: 'pwa-192.png', sizes: '192x192', type: 'image/png' },
@@ -50,7 +52,7 @@ export default defineConfig(({ mode }) => {
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
-        navigateFallback: '/index.html',
+        navigateFallback: `${base}index.html`,
         // Schriften nur in den genutzten Zeichensätzen vorab laden
         globIgnores: ['**/*-cyrillic*', '**/*-greek*', '**/*-vietnamese*'],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,

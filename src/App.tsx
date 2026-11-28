@@ -16,7 +16,7 @@ const Router = import.meta.env.VITE_DEMO ? MemoryRouter : BrowserRouter
 
 export function App() {
   return (
-    <Router>
+    <Router basename={import.meta.env.VITE_DEMO ? undefined : import.meta.env.BASE_URL.replace(/\/$/, '') || undefined}>
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<CollectionPage />} />
