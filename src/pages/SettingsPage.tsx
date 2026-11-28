@@ -7,6 +7,7 @@ import { PageHeader } from '@/components/Layout'
 import { Card, IconButton, Label, Stepper, TextInput, cx } from '@/components/ui'
 import { Toggle } from '@/components/Toggle'
 import { CategoryManager } from '@/components/CategoryManager'
+import { CLAUDE_MODELS } from '@/ai'
 
 function Section({ title, children, hint, tight }: { title: string; children: ReactNode; hint?: string; tight?: boolean }) {
   return (
@@ -102,6 +103,16 @@ export function SettingsPage() {
               Claude übernimmt Texte & Bilderkennung, der Bild-Anbieter zeichnet die Illustrationen.
             </div>
             <SecretField id="claude" label="Claude API-Key" placeholder="sk-ant-…" value={s.claudeApiKey} onSave={(claudeApiKey) => update({ claudeApiKey })} />
+            <div>
+              <Label htmlFor="model">Claude-Modell</Label>
+              <select id="model" value={s.claudeModel} onChange={(e) => update({ claudeModel: e.target.value })} className="field">
+                {CLAUDE_MODELS.map((m) => (
+                  <option key={m.id} value={m.id}>
+                    {m.label} – {m.hint}
+                  </option>
+                ))}
+              </select>
+            </div>
             <SecretField id="img" label="Bildgenerierung (OpenAI) API-Key" placeholder="sk-…" value={s.imageApiKey} onSave={(imageApiKey) => update({ imageApiKey })} />
             <SecretField
               id="whisper"

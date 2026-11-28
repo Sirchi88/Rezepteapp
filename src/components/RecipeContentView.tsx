@@ -24,10 +24,16 @@ export function IngredientList({ ingredients, factor = 1 }: { ingredients: Ingre
               const aiAmount = ing.aiFields?.some((f) => f === 'quantity' || f === 'unit')
               return (
                 <li key={ing.id} className="flex items-baseline gap-4 py-2.5">
-                  <span className={cx('w-24 shrink-0 text-right font-semibold tabular-nums', aiAmount && 'ai-mark')}>{amount}</span>
-                  <span className={cx('flex-1', ing.origin === 'ai' && !ing.aiFields?.length && 'ai-mark')}>
-                    {ing.name}
-                    {ing.note && <span className="text-ink-soft">, {ing.note}</span>}
+                  <span className="w-24 shrink-0 text-right font-semibold tabular-nums">
+                    <span className={cx(aiAmount && 'ai-mark')} title={aiAmount ? 'Menge von der KI ergänzt' : undefined}>
+                      {amount}
+                    </span>
+                  </span>
+                  <span className="flex-1">
+                    <span className={cx(ing.origin === 'ai' && !ing.aiFields?.length && 'ai-mark')} title={ing.origin === 'ai' ? 'Von der KI ergänzt' : undefined}>
+                      {ing.name}
+                      {ing.note && <span className="text-ink-soft">, {ing.note}</span>}
+                    </span>
                   </span>
                 </li>
               )

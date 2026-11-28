@@ -2,7 +2,7 @@ import type { AppSettings, Category, CategoryGroup } from '@/domain/types'
 
 export const DEFAULT_SETTINGS: AppSettings = {
   claudeApiKey: '',
-  claudeModel: 'claude-sonnet-5-5',
+  claudeModel: 'claude-opus-5-5',
   imageProvider: 'openai',
   imageApiKey: '',
   whisperApiKey: '',

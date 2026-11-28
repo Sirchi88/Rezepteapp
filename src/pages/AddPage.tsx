@@ -37,8 +37,8 @@ export function AddPage() {
     <>
       <PageHeader title="Rezept hinzufügen" subtitle="Wie möchtest du dein Rezept erfassen?" />
       <div className="mx-auto max-w-2xl space-y-4 px-5">
-        <Option to="/add/photo" icon={<Camera size={28} />} title="Foto oder Screenshot" text="Instagram, Kochbuchseite oder handgeschriebene Karte – auch mehrere Bilder." disabled="Kommt in Etappe 3" />
-        <Option to="/add/dictate" icon={<Mic size={28} />} title="Erzählen" text="Sprich einfach drauflos – die KI macht ein sauberes Rezept daraus." disabled="Kommt in Etappe 3" />
+        <Option to="/add/photo" icon={<Camera size={28} />} title="Foto oder Screenshot" text="Instagram, Kochbuchseite oder handgeschriebene Karte – auch mehrere Bilder." />
+        <Option to="/add/dictate" icon={<Mic size={28} />} title="Erzählen" text="Sprich einfach drauflos – die KI macht ein sauberes Rezept daraus." />
         <Option to="/recipe/new" icon={<PenLine size={28} />} title="Selbst eintippen" text="Titel, Zutaten und Schritte von Hand eintragen." />
       </div>
     </>

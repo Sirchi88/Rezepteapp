@@ -2,7 +2,7 @@ import { Outlet, useLocation } from 'react-router-dom'
 import { BottomNav } from './BottomNav'
 
 /** Routen ohne Bottom-Navigation (eigene Aktionsleiste bzw. Vollbild) */
-const HIDE_NAV = [/^\/recipe\/new/, /^\/recipe\/[^/]+\/edit/, /^\/recipe\/[^/]+\/cook/]
+const HIDE_NAV = [/^\/recipe\/new/, /^\/recipe\/review/, /^\/recipe\/[^/]+\/edit/, /^\/recipe\/[^/]+\/cook/]
 
 export function Layout() {
   const { pathname } = useLocation()

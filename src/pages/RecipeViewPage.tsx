@@ -10,6 +10,8 @@ import { formatMinutes } from '@/lib/timers'
 import { CoverArt } from '@/components/CoverArt'
 import { SimpleRecipeView } from '@/components/RecipeContentView'
 import { ConfirmSheet } from '@/components/ConfirmSheet'
+import { TipCards } from '@/components/TipCards'
+import { OriginalSource } from '@/components/OriginalSource'
 import { EmptyState, IconButton, cx } from '@/components/ui'
 
 export function RecipeViewPage() {
@@ -34,6 +36,7 @@ export function RecipeViewPage() {
   }
 
   const total = totalTime(recipe)
+  const aiField = (f: string) => recipe.ai?.aiFields?.includes(f) ?? false
 
   return (
     <article className="mx-auto max-w-2xl">
@@ -72,9 +75,9 @@ export function RecipeViewPage() {
               <Clock size={16} className="text-accent" /> {formatMinutes(total)}
             </span>
           )}
-          {recipe.prepTimeMin ? <MetaPill label="Vorb." value={formatMinutes(recipe.prepTimeMin)} /> : null}
-          {recipe.cookTimeMin ? <MetaPill label="Garen" value={formatMinutes(recipe.cookTimeMin)} /> : null}
-          {recipe.restTimeMin ? <MetaPill label="Ruhen" value={formatMinutes(recipe.restTimeMin)} /> : null}
+          {recipe.prepTimeMin ? <MetaPill label="Vorb." value={formatMinutes(recipe.prepTimeMin)} ai={aiField('prepTimeMin')} /> : null}
+          {recipe.cookTimeMin ? <MetaPill label="Garen" value={formatMinutes(recipe.cookTimeMin)} ai={aiField('cookTimeMin')} /> : null}
+          {recipe.restTimeMin ? <MetaPill label="Ruhen" value={formatMinutes(recipe.restTimeMin)} ai={aiField('restTimeMin')} /> : null}
         </div>
 
         {recipe.categoryIds.length > 0 && (
@@ -131,6 +134,15 @@ export function RecipeViewPage() {
           ))}
         </div>
 
+        {settings.tipsEnabled && recipe.tips.some((t) => !t.dismissed) && (
+          <div className="mb-8">
+            <TipCards
+              tips={recipe.tips}
+              onDismiss={(tid) => repos.recipes.update(recipe.id, { tips: recipe.tips.map((t) => (t.id === tid ? { ...t, dismissed: true } : t)) })}
+            />
+          </div>
+        )}
+
         {viewMode === 'simple' ? (
           <SimpleRecipeView recipe={recipe} />
         ) : (
@@ -138,6 +150,10 @@ export function RecipeViewPage() {
             Der Detailmodus mit Schritt-Illustrationen folgt in Etappe 4.
           </div>
         )}
+      </div>
+
+      <div className="px-5 pb-10">
+        <OriginalSource recipe={recipe} />
       </div>
 
       <ConfirmSheet
@@ -156,10 +172,10 @@ export function RecipeViewPage() {
   )
 }
 
-function MetaPill({ label, value }: { label: string; value: string }) {
+function MetaPill({ label, value, ai }: { label: string; value: string; ai?: boolean }) {
   return (
     <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-ink-soft">
-      {label} <span className="font-medium text-ink">{value}</span>
+      {label} <span className={cx('font-medium text-ink', ai && 'ai-mark')} title={ai ? 'Von der KI ergänzt' : undefined}>{value}</span>
     </span>
   )
 }

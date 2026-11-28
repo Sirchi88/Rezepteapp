@@ -69,6 +69,8 @@ export interface Step {
   /** Referenzen auf Ingredient.id – für Inline-Anzeige "200 g Mehl" */
   ingredientIds: ID[]
   timers: StepTimer[]
+  /** Timer stammen von der KI und werden nicht neu aus dem Text abgeleitet */
+  timersFromAi?: boolean
   /** Temperatur in °C, falls erkannt/ergänzt */
   temperatureC?: number | null
   /** Kurzer Hinweis, worauf es in diesem Schritt ankommt (für Detailmodus/Illustration) */

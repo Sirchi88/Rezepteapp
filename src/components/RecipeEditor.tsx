@@ -326,7 +326,7 @@ function StepRow({
   onRemove: () => void
 }) {
   const [linking, setLinking] = useState(false)
-  const timers = useMemo(() => (step.timers.some((t) => t.origin === 'ai') ? step.timers : detectTimers(step.text)), [step.text, step.timers])
+  const timers = useMemo(() => (step.timersFromAi ? step.timers : detectTimers(step.text)), [step.text, step.timers, step.timersFromAi])
   const linked = ingredients.filter((i) => step.ingredientIds.includes(i.id))
 
   const toggle = (id: string) =>
@@ -359,7 +359,7 @@ function StepRow({
           value={step.text}
           minRows={2}
           placeholder="Was ist zu tun? z. B. „Butter und Zucker 5 Min. cremig rühren.“"
-          onChange={(e) => onChange({ text: e.target.value, origin: step.origin === 'ai' ? 'user' : step.origin })}
+          onChange={(e) => onChange({ text: e.target.value, origin: step.origin === 'ai' ? 'user' : step.origin, timersFromAi: false })}
           onBlur={() => {
             if (step.ingredientIds.length === 0 && step.text.trim()) {
               const ids = matchIngredients(step.text, ingredients)

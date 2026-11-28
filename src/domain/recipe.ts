@@ -60,9 +60,8 @@ export function finalizeRecipe(r: Recipe, opts: { autoLink?: boolean } = {}): Re
       const linked = s.ingredientIds.filter((id) => ingIds.has(id))
       const ingredientIds =
         opts.autoLink !== false && linked.length === 0 ? matchIngredients(s.text, ingredients) : linked
-      const aiTimers = s.timers.filter((t) => t.origin === 'ai')
       // KI-erkannte Timer behalten, sonst aus dem Text ableiten
-      const timers = aiTimers.length ? s.timers : detectTimers(s.text)
+      const timers = s.timersFromAi ? s.timers : detectTimers(s.text)
       return { ...s, ingredientIds, timers }
     })
   return { ...r, title: r.title.trim(), ingredients, steps }
