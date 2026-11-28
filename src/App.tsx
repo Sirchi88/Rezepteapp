@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, MemoryRouter, Route, Routes } from 'react-router-dom'
 import { Layout } from './components/Layout'
 import { CollectionPage } from './pages/CollectionPage'
 import { AddPage } from './pages/AddPage'
@@ -11,9 +11,12 @@ import { DictationPage } from './pages/DictationPage'
 import { ReviewPage } from './pages/ReviewPage'
 import { CookModePage } from './pages/CookModePage'
 
+// In der Demo (Artifact) gibt es keine eigene URL-Struktur – Routing im Speicher
+const Router = import.meta.env.VITE_DEMO ? MemoryRouter : BrowserRouter
+
 export function App() {
   return (
-    <BrowserRouter>
+    <Router>
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<CollectionPage />} />
@@ -30,6 +33,6 @@ export function App() {
           <Route path="*" element={<CollectionPage />} />
         </Route>
       </Routes>
-    </BrowserRouter>
+    </Router>
   )
 }

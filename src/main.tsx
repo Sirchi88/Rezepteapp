@@ -5,8 +5,15 @@ import '@fontsource-variable/inter'
 import './index.css'
 import { App } from './App'
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+async function boot() {
+  if (import.meta.env.VITE_DEMO) {
+    const { seedDemo } = await import('./demo/seed')
+    await seedDemo().catch((e) => console.error(e))
+  }
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  )
+}
+boot()

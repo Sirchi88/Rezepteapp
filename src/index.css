@@ -23,8 +23,9 @@
   color-scheme: light;
 }
 
+/* Dunkel: automatisch nach System – oder fest per data-theme (z. B. im Artifact) */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme='light']) {
     --bg: #211812;
     --bg-deep: #1b130e;
     --surface: #2c2119;
@@ -45,6 +46,27 @@
     color-scheme: dark;
   }
 }
+
+:root[data-theme='dark'] {
+    --bg: #211812;
+    --bg-deep: #1b130e;
+    --surface: #2c2119;
+    --surface-2: #382a20;
+    --ink: #f4e9dc;
+    --ink-soft: #c4ad97;
+    --ink-faint: #8f7a67;
+    --line: #47372b;
+    --accent: #e0805a;
+    --accent-hover: #ea9170;
+    --accent-ink: #26190f;
+    --accent-soft: #4a2c1f;
+    --ai: #e2b65c;
+    --ai-soft: #3f321b;
+    --herb: #9bbb8c;
+    --danger: #ef7b6b;
+    --shadow-color: 0 0 0;
+    color-scheme: dark;
+  }
 
 @theme inline {
   --color-bg: var(--bg);

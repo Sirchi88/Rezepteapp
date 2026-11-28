@@ -8,6 +8,7 @@ npm run dev      # Entwicklung (http://localhost:5173)
 npm test         # Unit-Tests (Mengen, Timer, Zutaten-Zuordnung, Suche, Einkaufsliste, KI-Mapping)
 npm run build    # Produktions-Build inkl. Service Worker → dist/
 npm run preview  # Build lokal ansehen
+npm run build:demo  # Demo-Vorschau mit Beispielrezepten, ohne Service Worker und KI → dist-demo/
 ```
 
 Für die KI-Funktionen in der App unter **Einstellungen → KI-Zugänge** hinterlegen:

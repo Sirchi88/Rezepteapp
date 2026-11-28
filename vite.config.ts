@@ -5,14 +5,24 @@ import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import { fileURLToPath, URL } from 'node:url'
 
-export default defineConfig({
+export default defineConfig(({ mode }) => {
+  const demo = mode === 'demo'
+  return {
+  // Demo-Build (z. B. als Artifact): relative Pfade, kein Service Worker
+  base: demo ? './' : '/',
+  build: demo ? { outDir: 'dist-demo' } : undefined,
   resolve: {
-    alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
+    alias: [
+      // Demo: Claude-SDK durch Platzhalter ersetzen (externe Aufrufe sind dort gesperrt)
+      ...(demo ? [{ find: /^\.\/claude$/, replacement: fileURLToPath(new URL('./src/demo/claude-stub.ts', import.meta.url)) }] : []),
+      { find: '@', replacement: fileURLToPath(new URL('./src', import.meta.url)) },
+    ],
   },
   plugins: [
     react(),
     tailwindcss(),
     VitePWA({
+      disable: demo,
       registerType: 'prompt',
       injectRegister: false,
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
@@ -52,4 +62,5 @@ export default defineConfig({
   test: {
     environment: 'node',
   },
+}
 })

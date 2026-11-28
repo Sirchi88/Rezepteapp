@@ -1,3 +1,4 @@
+import { DemoNote } from '@/demo/DemoNote'
 import { useEffect, useState, type ReactNode } from 'react'
 import { Download, Eye, EyeOff, HardDrive, KeyRound, Share } from 'lucide-react'
 import { isIos, isStandalone, requestPersistentStorage, storageInfo, useInstallPrompt } from '@/lib/install'
@@ -101,6 +102,7 @@ export function SettingsPage() {
     <>
       <PageHeader title="Einstellungen" />
       <div className="mx-auto max-w-2xl space-y-8 px-5 pb-8">
+        <DemoNote />
         <Section title="Ansicht & Kochen">
           <div className="space-y-5">
             <div>
