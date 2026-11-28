@@ -9,6 +9,7 @@ import { SettingsPage } from './pages/SettingsPage'
 import { PhotoImportPage } from './pages/PhotoImportPage'
 import { DictationPage } from './pages/DictationPage'
 import { ReviewPage } from './pages/ReviewPage'
+import { CookModePage } from './pages/CookModePage'
 
 export function App() {
   return (
@@ -23,6 +24,7 @@ export function App() {
           <Route path="recipe/review" element={<ReviewPage />} />
           <Route path="recipe/:id" element={<RecipeViewPage />} />
           <Route path="recipe/:id/edit" element={<RecipeEditorPage />} />
+          <Route path="recipe/:id/cook" element={<CookModePage />} />
           <Route path="shopping" element={<ShoppingPage />} />
           <Route path="settings" element={<SettingsPage />} />
           <Route path="*" element={<CollectionPage />} />

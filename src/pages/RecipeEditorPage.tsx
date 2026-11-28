@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { Check, Sparkles, Undo2, X } from 'lucide-react'
+import { Check, Palette, Sparkles, Undo2, X } from 'lucide-react'
 import { repos } from '@/data'
 import { finalizeRecipe, newRecipe } from '@/domain/recipe'
 import type { Recipe } from '@/domain/types'
@@ -11,6 +11,7 @@ import { RecipeEditor } from '@/components/RecipeEditor'
 import { AiWorking, ErrorNote } from '@/components/AiWorking'
 import { CategorySuggestSheet } from '@/components/CategorySuggestSheet'
 import { TipCards } from '@/components/TipCards'
+import { generateCoverIllustration } from '@/lib/illustrations'
 import { Button, IconButton } from '@/components/ui'
 
 export function RecipeEditorPage() {
@@ -26,6 +27,21 @@ export function RecipeEditorPage() {
   const [aiError, setAiError] = useState<string | null>(null)
   const [suggest, setSuggest] = useState<{ open: boolean; loading: boolean; ids: string[] }>({ open: false, loading: false, ids: [] })
   const abort = useRef<AbortController | null>(null)
+  const [coverBusy, setCoverBusy] = useState(false)
+
+  const makeCover = async () => {
+    if (!draft) return
+    setAiError(null)
+    setCoverBusy(true)
+    try {
+      const imageId = await generateCoverIllustration(draft)
+      setDraft((d) => (d ? { ...d, coverImageId: imageId, coverSource: 'ai' } : d))
+    } catch (e) {
+      setAiError(e instanceof Error ? e.message : String(e))
+    } finally {
+      setCoverBusy(false)
+    }
+  }
 
   useEffect(() => {
     let cancelled = false
@@ -145,7 +161,22 @@ export function RecipeEditorPage() {
           {beforeAi && settings.tipsEnabled && draft && (
             <TipCards title="Vorgeschlagene Tipps" tips={draft.tips} onDismiss={(tid) => setDraft({ ...draft, tips: draft.tips.filter((t) => t.id !== tid) })} />
           )}
-          {draft ? <RecipeEditor value={draft} onChange={setDraft} showErrors={showErrors} /> : <p className="text-ink-soft">Lädt…</p>}
+          {draft ? (
+            <RecipeEditor
+              value={draft}
+              onChange={setDraft}
+              showErrors={showErrors}
+              coverExtra={
+                settings.imageApiKey ? (
+                  <Button variant="secondary" icon={<Palette size={19} />} onClick={makeCover} disabled={coverBusy || !draft.title.trim()}>
+                    {coverBusy ? 'Wird gezeichnet…' : 'KI-Illustration'}
+                  </Button>
+                ) : undefined
+              }
+            />
+          ) : (
+            <p className="text-ink-soft">Lädt…</p>
+          )}
         </div>
       )}
       <CategorySuggestSheet

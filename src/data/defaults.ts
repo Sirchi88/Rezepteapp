@@ -4,6 +4,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   claudeApiKey: '',
   claudeModel: 'claude-opus-5-5',
   imageProvider: 'openai',
+  imageModel: 'gpt-image-1',
   imageApiKey: '',
   whisperApiKey: '',
   tipsEnabled: true,

@@ -1,7 +1,6 @@
-import { Timer } from 'lucide-react'
 import type { Ingredient, Recipe } from '@/domain/types'
 import { formatIngredientAmount } from '@/lib/quantity'
-import { formatTimerRange } from '@/lib/timers'
+import { TimerButton } from './Timers'
 import { AiBadge, SectionTitle, cx } from './ui'
 
 /** Zutatenliste – mit Skalierungsfaktor für den Portionsrechner */
@@ -103,16 +102,14 @@ export function SimpleRecipeView({ recipe, factor = 1 }: { recipe: Recipe; facto
                     )}
                   </p>
                   {(used.length > 0 || s.timers.length > 0) && (
-                    <div className="mt-2.5 flex flex-wrap gap-1.5">
+                    <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
                       {used.map((i) => (
                         <span key={i.id} className="rounded-full bg-surface-2 px-2.5 py-0.5 text-sm text-ink-soft">
                           <span className="font-semibold text-ink">{formatIngredientAmount(i, factor)}</span> {i.name}
                         </span>
                       ))}
                       {s.timers.map((t) => (
-                        <span key={t.id} className="inline-flex items-center gap-1 rounded-full bg-accent-soft px-2.5 py-0.5 text-sm text-accent">
-                          <Timer size={13} /> {formatTimerRange(t)}
-                        </span>
+                        <TimerButton key={t.id} timer={t} recipeId={recipe.id} recipeTitle={recipe.title} stepIndex={idx} />
                       ))}
                     </div>
                   )}

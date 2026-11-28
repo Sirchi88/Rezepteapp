@@ -327,11 +327,16 @@ function StepRow({
 }) {
   const [linking, setLinking] = useState(false)
   const timers = useMemo(() => (step.timersFromAi ? step.timers : detectTimers(step.text)), [step.text, step.timers, step.timersFromAi])
-  const linked = ingredients.filter((i) => step.ingredientIds.includes(i.id))
+  // Ohne manuelle Zuordnung werden die Zutaten live aus dem Text erkannt
+  const effectiveIds = useMemo(
+    () => (step.ingredientIds.length ? step.ingredientIds : matchIngredients(step.text, ingredients)),
+    [step.ingredientIds, step.text, ingredients],
+  )
+  const linked = ingredients.filter((i) => effectiveIds.includes(i.id))
 
   const toggle = (id: string) =>
     onChange({
-      ingredientIds: step.ingredientIds.includes(id) ? step.ingredientIds.filter((x) => x !== id) : [...step.ingredientIds, id],
+      ingredientIds: effectiveIds.includes(id) ? effectiveIds.filter((x) => x !== id) : [...effectiveIds, id],
     })
 
   return (
@@ -360,12 +365,6 @@ function StepRow({
           minRows={2}
           placeholder="Was ist zu tun? z. B. „Butter und Zucker 5 Min. cremig rühren.“"
           onChange={(e) => onChange({ text: e.target.value, origin: step.origin === 'ai' ? 'user' : step.origin, timersFromAi: false })}
-          onBlur={() => {
-            if (step.ingredientIds.length === 0 && step.text.trim()) {
-              const ids = matchIngredients(step.text, ingredients)
-              if (ids.length) onChange({ ingredientIds: ids })
-            }
-          }}
         />
 
         <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -393,7 +392,7 @@ function StepRow({
         {linking && (
           <div className="mt-3 flex flex-wrap gap-2 rounded-2xl bg-bg p-3">
             {ingredients.map((i) => (
-              <Chip key={i.id} active={step.ingredientIds.includes(i.id)} onClick={() => toggle(i.id)}>
+              <Chip key={i.id} active={effectiveIds.includes(i.id)} onClick={() => toggle(i.id)}>
                 {i.name}
               </Chip>
             ))}

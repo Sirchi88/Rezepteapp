@@ -54,6 +54,10 @@ describe('detectTimers', () => {
     expect(t).toHaveLength(1)
     expect(t[0].durationSec).toBe(4800)
   })
+  it('nimmt das Verb nach der Zeitangabe', () => {
+    expect(detectTimers('Eigelb mit Milch glatt rühren und 10 Min. stehen lassen.')[0].label).toBe('Ruhen')
+    expect(detectTimers('Den Teig 1 Stunde kalt stellen.')[0].label).toBe('Kühlen')
+  })
   it('ignoriert Temperaturen und Mengen', () => {
     expect(detectTimers('Bei 180 °C mit 200 g Zucker')).toHaveLength(0)
   })

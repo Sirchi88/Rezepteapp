@@ -114,6 +114,23 @@ export function SettingsPage() {
               </select>
             </div>
             <SecretField id="img" label="Bildgenerierung (OpenAI) API-Key" placeholder="sk-…" value={s.imageApiKey} onSave={(imageApiKey) => update({ imageApiKey })} />
+            <div>
+              <Label htmlFor="imgmodel" hint="austauschbar">
+                Bildmodell
+              </Label>
+              <TextInput
+                id="imgmodel"
+                defaultValue={s.imageModel}
+                key={s.imageModel}
+                list="imgmodels"
+                onBlur={(e) => e.target.value.trim() && e.target.value.trim() !== s.imageModel && update({ imageModel: e.target.value.trim() })}
+              />
+              <datalist id="imgmodels">
+                <option value="gpt-image-1" />
+                <option value="gpt-image-1-mini" />
+                <option value="dall-e-3" />
+              </datalist>
+            </div>
             <SecretField
               id="whisper"
               label="Whisper API-Key (Fallback Spracheingabe)"

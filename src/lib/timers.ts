@@ -31,15 +31,18 @@ function unitFactor(u: string): number {
 }
 
 const ACTION_WORDS: [RegExp, string][] = [
-  [/back/i, 'Backen'], [/koch/i, 'Kochen'], [/köchel|simmer/i, 'Köcheln'], [/ruhen|rasten|gehen lassen|gehen/i, 'Ruhen'],
+  [/stehen lassen|stehen|abkühlen/i, 'Ruhen'], [/back/i, 'Backen'], [/koch/i, 'Kochen'], [/köchel|simmer/i, 'Köcheln'], [/ruhen|rasten|gehen lassen|gehen/i, 'Ruhen'],
   [/brat|anbrat/i, 'Braten'], [/kühl|kalt stellen|kühlschrank/i, 'Kühlen'], [/dünst/i, 'Dünsten'], [/rühr|schlag/i, 'Rühren'],
   [/einweich|quell/i, 'Quellen'], [/grill/i, 'Grillen'], [/zieh/i, 'Ziehen lassen'], [/marinier/i, 'Marinieren'],
   [/frittier/i, 'Frittieren'], [/schmor/i, 'Schmoren'], [/garen|gar/i, 'Garen'],
 ]
 
-function guessLabel(text: string, index: number): string {
-  const around = text.slice(Math.max(0, index - 40), index + 60)
-  for (const [re, label] of ACTION_WORDS) if (re.test(around)) return label
+function guessLabel(text: string, index: number, length: number): string {
+  // Im Deutschen folgt das Verb meist der Zeitangabe ("10 Min. backen") –
+  // daher zuerst bis zum Satzende danach suchen, dann im Satz davor.
+  const after = text.slice(index + length).split(/[.;!?\n]/)[0]
+  const before = text.slice(0, index).split(/[.;!?\n]/).pop() ?? ''
+  for (const part of [after, before]) for (const [re, label] of ACTION_WORDS) if (re.test(part)) return label
   return 'Timer'
 }
 
@@ -54,7 +57,7 @@ export function detectTimers(text: string): StepTimer[] {
     if (h == null || min == null) continue
     const start = m.index ?? 0
     used.push([start, start + m[0].length])
-    timers.push({ id: uid(), label: guessLabel(text, start), durationSec: Math.round(h * 3600 + min * 60) })
+    timers.push({ id: uid(), label: guessLabel(text, start, m[0].length), durationSec: Math.round(h * 3600 + min * 60) })
   }
   for (const m of text.matchAll(SINGLE)) {
     const start = m.index ?? 0
@@ -68,7 +71,7 @@ export function detectTimers(text: string): StepTimer[] {
     used.push([start, start + m[0].length])
     timers.push({
       id: uid(),
-      label: guessLabel(text, start),
+      label: guessLabel(text, start, m[0].length),
       durationSec,
       ...(b != null && b > a ? { durationMaxSec: Math.round(b * f) } : {}),
     })

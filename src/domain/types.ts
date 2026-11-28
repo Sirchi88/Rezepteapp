@@ -177,6 +177,8 @@ export interface AppSettings {
   claudeApiKey: string
   claudeModel: string
   imageProvider: 'openai'
+  /** Modell des Bildanbieters, z. B. "gpt-image-1" */
+  imageModel: string
   imageApiKey: string
   whisperApiKey: string
   tipsEnabled: boolean

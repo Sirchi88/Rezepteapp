@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { ArrowLeft, ChefHat, Clock, Pencil, Trash2, Users } from 'lucide-react'
+import { ArrowLeft, ChefHat, Clock, CookingPot, Pencil, Trash2, Users } from 'lucide-react'
 import { repos } from '@/data'
 import { useCategories, useRecipe, useSettings } from '@/hooks/data'
 import { FavoriteButton, StarRating, formatRelativeDate } from '@/components/RecipeMeta'
@@ -12,6 +12,9 @@ import { SimpleRecipeView } from '@/components/RecipeContentView'
 import { ConfirmSheet } from '@/components/ConfirmSheet'
 import { TipCards } from '@/components/TipCards'
 import { OriginalSource } from '@/components/OriginalSource'
+import { DetailedRecipeView } from '@/components/DetailedRecipeView'
+import { useWakeLock } from '@/hooks/useWakeLock'
+import { Button } from '@/components/ui'
 import { EmptyState, IconButton, cx } from '@/components/ui'
 
 export function RecipeViewPage() {
@@ -23,6 +26,8 @@ export function RecipeViewPage() {
   const [mode, setMode] = useState<ViewMode | null>(null)
   const [confirmDelete, setConfirmDelete] = useState(false)
   const viewMode = mode ?? settings.defaultViewMode
+  // Bildschirm bleibt an, solange ein Rezept offen ist
+  useWakeLock(!!recipe)
 
   if (recipe === undefined) {
     return <div className="p-8 text-ink-soft">Lädt…</div>
@@ -134,6 +139,10 @@ export function RecipeViewPage() {
           ))}
         </div>
 
+        <Button className="mb-8 min-h-14 w-full text-lg" icon={<CookingPot size={22} />} onClick={() => navigate(`/recipe/${recipe.id}/cook`)}>
+          Kochmodus starten
+        </Button>
+
         {settings.tipsEnabled && recipe.tips.some((t) => !t.dismissed) && (
           <div className="mb-8">
             <TipCards
@@ -146,9 +155,7 @@ export function RecipeViewPage() {
         {viewMode === 'simple' ? (
           <SimpleRecipeView recipe={recipe} />
         ) : (
-          <div className="rounded-[var(--radius-card)] border-[1.5px] border-dashed border-line p-6 text-center text-ink-soft">
-            Der Detailmodus mit Schritt-Illustrationen folgt in Etappe 4.
-          </div>
+          <DetailedRecipeView recipe={recipe} hasImageKey={!!settings.imageApiKey} />
         )}
       </div>
 

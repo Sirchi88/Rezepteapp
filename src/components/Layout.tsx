@@ -1,5 +1,6 @@
 import { Outlet, useLocation } from 'react-router-dom'
 import { BottomNav } from './BottomNav'
+import { TimerDock } from './Timers'
 
 /** Routen ohne Bottom-Navigation (eigene Aktionsleiste bzw. Vollbild) */
 const HIDE_NAV = [/^\/recipe\/new/, /^\/recipe\/review/, /^\/recipe\/[^/]+\/edit/, /^\/recipe\/[^/]+\/cook/]
@@ -13,6 +14,7 @@ export function Layout() {
         <Outlet />
       </main>
       {showNav && <BottomNav />}
+      <TimerDock position={/\/cook$/.test(pathname) ? 'top' : showNav ? 'above-nav' : 'bottom'} />
     </div>
   )
 }
