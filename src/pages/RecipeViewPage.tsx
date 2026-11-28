@@ -84,8 +84,8 @@ export function RecipeViewPage() {
               .join(' · ')}
           </p>
         )}
-        <h1 className="text-[2.75rem] leading-[1.02]">{recipe.title}</h1>
-        {recipe.description && <p className="mt-2 text-lg text-ink-soft">{recipe.description}</p>}
+        <h1 className="text-[2.2rem] leading-[0.98]">{recipe.title}</h1>
+        {recipe.description && <p className="serif-italic mt-3 text-[1.3rem] leading-snug text-ink-soft">{recipe.description}</p>}
 
         <div className="mt-5 flex flex-wrap gap-2 text-sm">
           {total > 0 && (

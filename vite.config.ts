@@ -37,8 +37,8 @@ export default defineConfig(({ mode }) => {
         scope: base,
         display: 'standalone',
         orientation: 'portrait',
-        background_color: '#F3F1EA',
-        theme_color: '#A2BD93',
+        background_color: '#F3EBDD',
+        theme_color: '#013230',
         categories: ['food', 'lifestyle'],
         shortcuts: [
           { name: 'Neues Rezept', short_name: 'Neu', url: `${base}add`, icons: [{ src: 'pwa-192.png', sizes: '192x192' }] },

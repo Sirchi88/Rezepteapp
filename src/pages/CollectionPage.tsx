@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { BookOpen, Heart, Plus, Search, SearchX, ShoppingBasket, X } from 'lucide-react'
+import { ArrowRight, BookOpen, Heart, Plus, Search, SearchX, ShoppingBasket, X } from 'lucide-react'
 import { useCategories, useRecipes } from '@/hooks/data'
 import { PageHeader } from '@/components/Layout'
 import { RecipeCard } from '@/components/RecipeCard'
@@ -163,26 +163,30 @@ export function CollectionPage() {
   )
 }
 
-/** Salbeigrüne Titelfläche im Trattoria-Stil */
+/** Titelfläche im Röst-Stil: Versalien, kursive Serife, glühendes Wort */
 function CollectionHero({ count, favorites }: { count: number; favorites: number }) {
   return (
     <div className="pt-safe mx-auto max-w-2xl px-4 pt-4">
-      <section className="overflow-hidden rounded-[1.5rem] bg-sage px-5 pt-5 pb-5 text-sage-ink sm:px-7 sm:pt-7">
-        <p className="eyebrow mb-3 !text-sage-ink/85">— Meine Küche · {count} {count === 1 ? 'Rezept' : 'Rezepte'}</p>
-        <h1 className="text-[2.35rem] leading-[1.02] sm:text-[3.2rem]">
-          Rezepte, die man <span className="accent-underline">gern</span> kocht.
-        </h1>
-        <p className="mt-3 max-w-md text-[0.9rem] opacity-90">
-          Fotografieren, erzählen oder abtippen{favorites ? ` · ${favorites} Lieblinge` : ''}.
+      <section className="roast-panel relative overflow-hidden rounded-[1.25rem] px-5 pt-5 pb-6 sm:px-7 sm:pt-7">
+        <p className="eyebrow mb-4 !text-panel-ink/80">
+          {count} {count === 1 ? 'Rezept' : 'Rezepte'}
+          {favorites ? ` · ${favorites} Lieblinge` : ''}
         </p>
-        <div className="mt-4 flex flex-wrap gap-2.5">
-          <Link to="/add" className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-primary px-5 text-[0.95rem] font-medium text-primary-ink shadow-soft transition hover:bg-primary-hover active:scale-[0.98]">
-            <Plus size={18} /> Neues Rezept
+        <h1 className="text-[3.1rem] leading-[0.92] sm:text-[4.4rem]">
+          Gekocht <span className="serif-italic text-[0.62em] leading-none">mit</span> <span className="glow-word">Herz</span>
+        </h1>
+        <p className="serif-italic mt-3 text-[1.15rem] opacity-90">Fotografieren · erzählen · abtippen</p>
+        <div className="mt-5 flex flex-wrap gap-2.5">
+          <Link to="/add" className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-panel-ink px-5 text-[0.95rem] font-semibold text-panel shadow-soft transition hover:opacity-90 active:scale-[0.98]">
+            Neues Rezept <ArrowRight size={17} />
           </Link>
-          <Link to="/shopping" className="inline-flex min-h-11 items-center gap-1.5 rounded-full border-[1.5px] border-sage-ink/70 px-4 text-[0.95rem] font-medium transition hover:bg-white/10 active:scale-[0.98]">
+          <Link to="/shopping" className="inline-flex min-h-11 items-center gap-1.5 rounded-full border-[1.5px] border-panel-ink/50 px-4 text-[0.95rem] font-medium transition hover:bg-white/10 active:scale-[0.98]">
             <ShoppingBasket size={17} /> Einkauf
           </Link>
         </div>
+        <span aria-hidden className="eyebrow absolute top-1/2 right-3 hidden origin-center translate-x-1/2 -translate-y-1/2 rotate-90 !text-panel-ink/60 sm:block">
+          Frisch gekocht
+        </span>
       </section>
     </div>
   )

@@ -24,10 +24,10 @@ export function Layout() {
 export function PageHeader({ title, subtitle, action, eyebrow }: { title: React.ReactNode; subtitle?: string; action?: React.ReactNode; eyebrow?: string }) {
   return (
     <header className="pt-safe mx-auto max-w-2xl px-5 pt-8 pb-4">
-      <div className="flex items-end justify-between gap-4">
+      <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
         <div>
           {eyebrow && <p className="eyebrow mb-2">— {eyebrow}</p>}
-          <h1 className="text-[2.75rem] leading-none">{title}</h1>
+          <h1 className="text-[2rem] [hyphens:manual]">{title}</h1>
           {subtitle && <p className="mt-1 text-ink-soft">{subtitle}</p>}
         </div>
         {action}

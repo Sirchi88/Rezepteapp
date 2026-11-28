@@ -89,7 +89,7 @@ export function SimpleRecipeView({ recipe, factor = 1 }: { recipe: Recipe; facto
             const used = s.ingredientIds.map((id) => byId.get(id)).filter(Boolean) as Ingredient[]
             return (
               <li key={s.id} className="flex gap-4">
-                <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full bg-accent-soft font-serif text-lg font-semibold text-accent">
+                <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full bg-accent-soft font-display text-base text-accent">
                   {idx + 1}
                 </span>
                 <div className="min-w-0 flex-1">
