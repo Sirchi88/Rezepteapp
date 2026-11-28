@@ -1,0 +1,218 @@
+@import 'tailwindcss';
+
+/* ── Design-Tokens ─────────────────────────────────────────────
+   Trattoria-Stil: Elfenbein als Grund, Salbeigrün für große Flächen,
+   Tomatenrot für Buttons und Akzente, feine Serifenschrift für Titel. */
+:root {
+  --bg: #f3f1ea;
+  --bg-deep: #ebe8df;
+  --surface: #fcfbf7;
+  --surface-2: #e8e5dc;
+  --ink: #1d1d1b;
+  --ink-soft: #5c5b55;
+  --ink-faint: #8f8d85;
+  --line: #dcd9ce;
+  --primary: #d6392e;
+  --primary-hover: #bf2f25;
+  --primary-ink: #ffffff;
+  --sage: #a2bd93;
+  --sage-deep: #5d7c50;
+  --sage-ink: #ffffff;
+  --accent: #d6392e;
+  --accent-hover: #bf2f25;
+  --accent-ink: #ffffff;
+  --accent-soft: #f7e1dd;
+  --ai: #5d7c50;
+  --ai-soft: #e2ebdb;
+  --star: #1d1d1b;
+  --herb: #5d7c50;
+  --danger: #b3261e;
+  --shadow-color: 40 38 30;
+  color-scheme: light;
+}
+
+/* Dunkel: automatisch nach System – oder fest per data-theme (z. B. im Artifact) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #141512;
+    --bg-deep: #0e0f0c;
+    --surface: #1d1f1a;
+    --surface-2: #2a2d26;
+    --ink: #f1efe7;
+    --ink-soft: #bdbbb1;
+    --ink-faint: #85837a;
+    --line: #34372f;
+    --primary: #ec5a4c;
+    --primary-hover: #f2736a;
+    --primary-ink: #ffffff;
+    --sage: #3e5236;
+    --sage-deep: #a2bd93;
+    --sage-ink: #f1efe7;
+    --accent: #f06b5e;
+    --accent-hover: #f48a80;
+    --accent-ink: #1a0d0b;
+    --accent-soft: #3f211d;
+    --ai: #a9c59a;
+    --ai-soft: #29352a;
+    --star: #f1efe7;
+    --herb: #a9c59a;
+    --danger: #ff8a7a;
+    --shadow-color: 0 0 0;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+    --bg: #141512;
+    --bg-deep: #0e0f0c;
+    --surface: #1d1f1a;
+    --surface-2: #2a2d26;
+    --ink: #f1efe7;
+    --ink-soft: #bdbbb1;
+    --ink-faint: #85837a;
+    --line: #34372f;
+    --primary: #ec5a4c;
+    --primary-hover: #f2736a;
+    --primary-ink: #ffffff;
+    --sage: #3e5236;
+    --sage-deep: #a2bd93;
+    --sage-ink: #f1efe7;
+    --accent: #f06b5e;
+    --accent-hover: #f48a80;
+    --accent-ink: #1a0d0b;
+    --accent-soft: #3f211d;
+    --ai: #a9c59a;
+    --ai-soft: #29352a;
+    --star: #f1efe7;
+    --herb: #a9c59a;
+    --danger: #ff8a7a;
+    --shadow-color: 0 0 0;
+    color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-deep: var(--bg-deep);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-line: var(--line);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-ink: var(--primary-ink);
+  --color-sage: var(--sage);
+  --color-sage-deep: var(--sage-deep);
+  --color-sage-ink: var(--sage-ink);
+  --color-star: var(--star);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-ai: var(--ai);
+  --color-ai-soft: var(--ai-soft);
+  --color-herb: var(--herb);
+  --color-danger: var(--danger);
+
+  --font-serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --shadow-soft: 0 1px 2px rgb(var(--shadow-color) / 0.05), 0 6px 20px -10px rgb(var(--shadow-color) / 0.22);
+  --shadow-lift: 0 2px 4px rgb(var(--shadow-color) / 0.06), 0 16px 36px -14px rgb(var(--shadow-color) / 0.32);
+
+  --radius-card: 1rem;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100dvh;
+  }
+  /* Die Display-Serife hat nur einen (feinen) Schnitt – nie künstlich fetten */
+  h1, h2, .font-serif {
+    font-family: var(--font-serif);
+    font-weight: 400 !important;
+    font-synthesis: none;
+    letter-spacing: -0.005em;
+    line-height: 1.08;
+  }
+  h1 em, h2 em, .font-serif em {
+    font-style: italic;
+  }
+  input, textarea, select, button {
+    font: inherit;
+    color: inherit;
+  }
+  ::selection {
+    background: var(--accent-soft);
+  }
+  :focus-visible {
+    outline: 2.5px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 0.5rem;
+  }
+}
+
+@layer components {
+  /* Kleine Überzeile: „— HANDGEMACHT · KÖLN“ */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  /* Kursive Betonung mit roter Unterstreichung im Titel */
+  .accent-underline {
+    font-style: italic;
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 0.09em;
+    text-underline-offset: 0.2em;
+  }
+  /* Dezente Markierung für KI-Ergänzungen */
+  .ai-mark {
+    background: linear-gradient(transparent 62%, var(--ai-soft) 62%);
+    text-decoration: underline dotted var(--ai);
+    text-underline-offset: 3px;
+  }
+  .field {
+    width: 100%;
+    background: var(--surface);
+    border: 1.5px solid var(--line);
+    border-radius: 0.875rem;
+    padding: 0.7rem 0.9rem;
+    min-height: 3rem;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .field::placeholder {
+    color: var(--ink-faint);
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+  .field-ai {
+    border-color: color-mix(in oklab, var(--ai) 45%, var(--line));
+    background: color-mix(in oklab, var(--ai-soft) 45%, var(--surface));
+  }
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
