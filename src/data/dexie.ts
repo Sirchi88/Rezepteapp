@@ -70,6 +70,8 @@ export function createDexieRepositories(db = new RezepteDB()): Repositories {
       save: async (recipe) => {
         const saved = { ...recipe, updatedAt: nowIso() }
         await db.recipes.put(saved)
+        // Browser bitten, die Sammlung nicht bei Speicherknappheit zu löschen
+        navigator.storage?.persist?.().catch(() => {})
         return saved
       },
       update: async (id, patch) => {

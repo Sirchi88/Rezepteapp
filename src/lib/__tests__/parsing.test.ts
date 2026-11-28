@@ -26,7 +26,9 @@ describe('formatNumber', () => {
     expect(formatNumber(0.33, 'TL')).toBe('⅓')
   })
   it('rundet Gramm sinnvoll', () => {
-    expect(formatNumber(333.33, 'g')).toBe('330')
+    expect(formatNumber(333.33, 'g')).toBe('335')
+    expect(formatNumber(375, 'g')).toBe('375')
+    expect(formatNumber(666.6, 'g')).toBe('670')
     expect(formatNumber(66.6, 'g')).toBe('65')
     expect(formatNumber(1666, 'g')).toBe('1.650')
   })

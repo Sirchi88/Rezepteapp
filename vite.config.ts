@@ -14,6 +14,7 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'prompt',
+      injectRegister: false,
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
         name: 'Rezepte – Meine Sammlung',
@@ -26,6 +27,11 @@ export default defineConfig({
         orientation: 'portrait',
         background_color: '#FBF6EE',
         theme_color: '#FBF6EE',
+        categories: ['food', 'lifestyle'],
+        shortcuts: [
+          { name: 'Neues Rezept', short_name: 'Neu', url: '/add', icons: [{ src: 'pwa-192.png', sizes: '192x192' }] },
+          { name: 'Einkaufsliste', short_name: 'Einkauf', url: '/shopping', icons: [{ src: 'pwa-192.png', sizes: '192x192' }] },
+        ],
         icons: [
           { src: 'pwa-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'pwa-512.png', sizes: '512x512', type: 'image/png' },
@@ -35,6 +41,10 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
         navigateFallback: '/index.html',
+        // Schriften nur in den genutzten Zeichensätzen vorab laden
+        globIgnores: ['**/*-cyrillic*', '**/*-greek*', '**/*-vietnamese*'],
+        maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
+        cleanupOutdatedCaches: true,
       },
       devOptions: { enabled: false },
     }),

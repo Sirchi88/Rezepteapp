@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { ArrowLeft, ChefHat, Clock, CookingPot, Pencil, Trash2, Users } from 'lucide-react'
+import { ArrowLeft, ChefHat, Clock, CookingPot, Pencil, RotateCcw, ShoppingBasket, Trash2 } from 'lucide-react'
 import { repos } from '@/data'
 import { useCategories, useRecipe, useSettings } from '@/hooks/data'
 import { FavoriteButton, StarRating, formatRelativeDate } from '@/components/RecipeMeta'
@@ -14,7 +14,8 @@ import { TipCards } from '@/components/TipCards'
 import { OriginalSource } from '@/components/OriginalSource'
 import { DetailedRecipeView } from '@/components/DetailedRecipeView'
 import { useWakeLock } from '@/hooks/useWakeLock'
-import { Button } from '@/components/ui'
+import { Button, Stepper } from '@/components/ui'
+import { AddToShoppingSheet } from '@/components/AddToShoppingSheet'
 import { EmptyState, IconButton, cx } from '@/components/ui'
 
 export function RecipeViewPage() {
@@ -25,6 +26,9 @@ export function RecipeViewPage() {
   const categories = useCategories() ?? []
   const [mode, setMode] = useState<ViewMode | null>(null)
   const [confirmDelete, setConfirmDelete] = useState(false)
+  const [servingsState, setServings] = useState<{ id: string; n: number } | null>(null)
+  const [shopOpen, setShopOpen] = useState(false)
+  const [toast, setToast] = useState<string | null>(null)
   const viewMode = mode ?? settings.defaultViewMode
   // Bildschirm bleibt an, solange ein Rezept offen ist
   useWakeLock(!!recipe)
@@ -41,6 +45,9 @@ export function RecipeViewPage() {
   }
 
   const total = totalTime(recipe)
+  // Portionsrechner: Mengen skalieren live
+  const servings = servingsState?.id === recipe.id ? servingsState.n : recipe.servings
+  const factor = servings / recipe.servings
   const aiField = (f: string) => recipe.ai?.aiFields?.includes(f) ?? false
 
   return (
@@ -72,9 +79,6 @@ export function RecipeViewPage() {
         {recipe.description && <p className="mt-2 text-lg text-ink-soft">{recipe.description}</p>}
 
         <div className="mt-5 flex flex-wrap gap-2 text-sm">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3.5 py-2 shadow-soft">
-            <Users size={16} className="text-accent" /> {recipe.servings} {recipe.servingsUnit || 'Portionen'}
-          </span>
           {total > 0 && (
             <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3.5 py-2 shadow-soft">
               <Clock size={16} className="text-accent" /> {formatMinutes(total)}
@@ -83,6 +87,15 @@ export function RecipeViewPage() {
           {recipe.prepTimeMin ? <MetaPill label="Vorb." value={formatMinutes(recipe.prepTimeMin)} ai={aiField('prepTimeMin')} /> : null}
           {recipe.cookTimeMin ? <MetaPill label="Garen" value={formatMinutes(recipe.cookTimeMin)} ai={aiField('cookTimeMin')} /> : null}
           {recipe.restTimeMin ? <MetaPill label="Ruhen" value={formatMinutes(recipe.restTimeMin)} ai={aiField('restTimeMin')} /> : null}
+        </div>
+
+        <div className="mt-5 flex flex-wrap items-center gap-3">
+          <Stepper label="Portionen" value={servings} onChange={(n) => setServings({ id: recipe.id, n })} suffix={recipe.servingsUnit || 'Portionen'} />
+          {servings !== recipe.servings && (
+            <button onClick={() => setServings(null)} className="inline-flex min-h-10 items-center gap-1.5 rounded-full px-2 text-sm font-medium text-ink-soft hover:text-ink">
+              <RotateCcw size={15} /> Original: {recipe.servings}
+            </button>
+          )}
         </div>
 
         {recipe.categoryIds.length > 0 && (
@@ -139,9 +152,14 @@ export function RecipeViewPage() {
           ))}
         </div>
 
-        <Button className="mb-8 min-h-14 w-full text-lg" icon={<CookingPot size={22} />} onClick={() => navigate(`/recipe/${recipe.id}/cook`)}>
-          Kochmodus starten
-        </Button>
+        <div className="mb-8 grid grid-cols-[1fr_auto] gap-2">
+          <Button className="min-h-14 text-lg" icon={<CookingPot size={22} />} onClick={() => navigate(`/recipe/${recipe.id}/cook${factor !== 1 ? `?f=${factor}` : ''}`)}>
+            Kochmodus starten
+          </Button>
+          <Button variant="secondary" className="min-h-14 px-4" aria-label="Auf die Einkaufsliste" title="Auf die Einkaufsliste" onClick={() => setShopOpen(true)}>
+            <ShoppingBasket size={22} />
+          </Button>
+        </div>
 
         {settings.tipsEnabled && recipe.tips.some((t) => !t.dismissed) && (
           <div className="mb-8">
@@ -153,15 +171,35 @@ export function RecipeViewPage() {
         )}
 
         {viewMode === 'simple' ? (
-          <SimpleRecipeView recipe={recipe} />
+          <SimpleRecipeView recipe={recipe} factor={factor} />
         ) : (
-          <DetailedRecipeView recipe={recipe} hasImageKey={!!settings.imageApiKey} />
+          <DetailedRecipeView recipe={recipe} factor={factor} hasImageKey={!!settings.imageApiKey} />
         )}
       </div>
 
       <div className="px-5 pb-10">
         <OriginalSource recipe={recipe} />
       </div>
+
+      <AddToShoppingSheet
+        open={shopOpen}
+        recipe={recipe}
+        servings={servings}
+        onClose={(n) => {
+          setShopOpen(false)
+          if (n) {
+            setToast(`${n} ${n === 1 ? 'Zutat' : 'Zutaten'} auf der Einkaufsliste`)
+            setTimeout(() => setToast(null), 2500)
+          }
+        }}
+      />
+      {toast && (
+        <div role="status" className="fixed inset-x-0 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-40 flex justify-center px-4">
+          <button onClick={() => navigate('/shopping')} className="rounded-full bg-ink px-5 py-3 text-sm font-medium text-bg shadow-lift">
+            {toast} · Ansehen
+          </button>
+        </div>
+      )}
 
       <ConfirmSheet
         open={confirmDelete}

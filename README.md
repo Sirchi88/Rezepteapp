@@ -1,18 +1,36 @@
 # Rezepteapp
 
-Persönliche Rezeptsammlung als PWA (React, TypeScript, Vite, Tailwind, Dexie/IndexedDB).
+Persönliche Rezeptsammlung als installierbare, offlinefähige PWA – auf Deutsch, mit KI-Unterstützung.
 
 ```bash
 npm install
-npm run dev      # Entwicklung
-npm test         # Unit-Tests (Mengen, Timer, Zutaten-Zuordnung)
-npm run build    # Produktions-Build inkl. Service Worker
+npm run dev      # Entwicklung (http://localhost:5173)
+npm test         # Unit-Tests (Mengen, Timer, Zutaten-Zuordnung, Suche, Einkaufsliste, KI-Mapping)
+npm run build    # Produktions-Build inkl. Service Worker → dist/
+npm run preview  # Build lokal ansehen
 ```
 
+Für die KI-Funktionen in der App unter **Einstellungen → KI-Zugänge** hinterlegen:
+- **Claude API-Key** – Bild-/Texterkennung, Diktat, Überarbeitung, Tipps, Kategorien (Modell wählbar, Standard Claude Opus 5.5)
+- **Bildgenerierung (OpenAI)** – Schritt-Illustrationen und KI-Titelbilder (Modell frei eintragbar, Standard `gpt-image-1`)
+- **Whisper** (optional) – Fallback für Spracheingabe, wenn der Browser keine Live-Erkennung kann
+
+Die Keys liegen nur lokal im Browser (IndexedDB) und gehen direkt an den jeweiligen Anbieter – gedacht für die persönliche Nutzung.
+
+## Funktionen
+- **Erfassen:** manuell, per Foto/Screenshot (mehrere Bilder, auch Handschrift) oder per freiem Diktat – immer mit Prüf-Screen vor dem Speichern
+- **KI-Überarbeitung:** strukturieren, glätten, Fehlendes ergänzen (dezent markiert ✦), Original bleibt erhalten; Zusatztipps als wegwischbare Karten; Kategorie-Vorschläge
+- **Ansicht:** Einfach oder Detailliert (Schritt-Karten mit Illustrationen im einheitlichen Stil, lokal gecacht, pro Schritt neu erzeugbar); Zutaten inline in den Schritten; Portionsrechner mit sinnvoller Rundung; Bildschirm bleibt an (Wake Lock)
+- **Kochmodus:** Vollbild, ein Schritt pro Seite, Wischen/Tippen, erkannte Timer (mehrere parallel, Ton + Vibration)
+- **Einkaufsliste:** aus einem oder mehreren Rezepten mit Portionszahl, gleiche Zutaten zusammengeführt (g/kg, ml/l), abhaken, manuelle Einträge
+- **Sammlung:** Suche nach Titel und Zutaten („Was kann ich mit Zucchini machen?“), Kategorien (frei verwaltbar), Favoriten, Sterne, „zuletzt gekocht“
+- **PWA:** installierbar, offline, Update-Hinweis, dauerhafter Speicher, App-Shortcuts, Dark Mode nach System
+
 ## Struktur
-- `src/domain` – Datenmodell (`types.ts`) und Rezept-Logik
-- `src/data` – Repository-Interfaces + Dexie-Implementierung (später Supabase-Sync)
-- `src/lib` – Mengen parsen/skalieren, Timer-Erkennung, Zutaten-Zuordnung
+- `src/domain` – Datenmodell (`types.ts`, inkl. Export-Format `RecipeExportBundle`) und Rezept-Logik
+- `src/data` – Repository-Interfaces + Dexie-Implementierung. Sync-vorbereitet: UUIDs, `updatedAt`, Tombstones (`deletedAt`) – ein Supabase-Backend kann dieselben Interfaces bedienen
+- `src/ai` – Claude-Anbindung (strukturierte JSON-Ausgabe mit festem Schema, lazy geladen), Bildanbieter (austauschbar über `ImageProvider`), Spracheingabe
+- `src/lib` – Mengen parsen/skalieren, Timer-Erkennung, Zutaten-Zuordnung, Suche, Einkaufsliste, Timer-Store, Illustrations-Warteschlange
 - `src/components`, `src/pages` – UI
 
 ## Etappen
@@ -20,4 +38,5 @@ npm run build    # Produktions-Build inkl. Service Worker
 2. ✅ Sammlung, Kategorien, Suche, Favoriten
 3. ✅ KI-Import (Screenshot + Diktat) und KI-Überarbeitung
 4. ✅ Detailmodus mit Illustrationen, Kochmodus mit Timern, Wake Lock
-5. Portionsrechner, Einkaufsliste, PWA-Feinschliff
+5. ✅ Portionsrechner, Einkaufsliste, PWA-Feinschliff
+- Später: Export/Teilen (Datenmodell ist vorbereitet), Supabase-Sync

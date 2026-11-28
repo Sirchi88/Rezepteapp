@@ -1,6 +1,7 @@
 import { NavLink } from 'react-router-dom'
 import { BookOpen, PlusCircle, Settings, ShoppingBasket } from 'lucide-react'
 import { cx } from './ui'
+import { useShopping } from '@/hooks/data'
 
 const ITEMS = [
   { to: '/', label: 'Sammlung', icon: BookOpen, end: true },
@@ -10,6 +11,7 @@ const ITEMS = [
 ]
 
 export function BottomNav() {
+  const openCount = (useShopping() ?? []).filter((i) => !i.checked).length
   return (
     <nav
       aria-label="Hauptnavigation"
@@ -30,10 +32,16 @@ export function BottomNav() {
             >
               {({ isActive }) => (
                 <>
-                  <span className={cx('flex h-8 w-14 items-center justify-center rounded-full transition', isActive && 'bg-accent-soft')}>
+                  <span className={cx('relative flex h-8 w-14 items-center justify-center rounded-full transition', isActive && 'bg-accent-soft')}>
                     <Icon size={22} strokeWidth={isActive ? 2.3 : 1.9} />
+                    {to === '/shopping' && openCount > 0 && (
+                      <span className="absolute -top-1 right-1.5 min-w-5 rounded-full bg-accent px-1 text-center text-[0.7rem] leading-5 font-semibold text-accent-ink">
+                        {openCount}
+                      </span>
+                    )}
                   </span>
                   {label}
+                  {to === '/shopping' && openCount > 0 && <span className="sr-only">, {openCount} offen</span>}
                 </>
               )}
             </NavLink>

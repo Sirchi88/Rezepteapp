@@ -1,10 +1,11 @@
-import { useState, type ReactNode } from 'react'
-import { Eye, EyeOff, KeyRound } from 'lucide-react'
+import { useEffect, useState, type ReactNode } from 'react'
+import { Download, Eye, EyeOff, HardDrive, KeyRound, Share } from 'lucide-react'
+import { isIos, isStandalone, requestPersistentStorage, storageInfo, useInstallPrompt } from '@/lib/install'
 import { repos } from '@/data'
 import { useSettings } from '@/hooks/data'
 import type { AppSettings } from '@/domain/types'
 import { PageHeader } from '@/components/Layout'
-import { Card, IconButton, Label, Stepper, TextInput, cx } from '@/components/ui'
+import { Button, Card, IconButton, Label, Stepper, TextInput, cx } from '@/components/ui'
 import { Toggle } from '@/components/Toggle'
 import { CategoryManager } from '@/components/CategoryManager'
 import { CLAUDE_MODELS } from '@/ai'
@@ -43,6 +44,52 @@ function SecretField({ id, label, value, onSave, placeholder }: { id: string; la
         </IconButton>
       </div>
     </div>
+  )
+}
+
+function AppSection() {
+  const { canInstall, install } = useInstallPrompt()
+  const [info, setInfo] = useState<Awaited<ReturnType<typeof storageInfo>>>(null)
+  const refresh = () => storageInfo().then(setInfo)
+  useEffect(() => {
+    refresh()
+  }, [])
+  const mb = (b: number) => (b / 1024 / 1024).toLocaleString('de-DE', { maximumFractionDigits: 1 })
+  return (
+    <Section title="App">
+      <div className="space-y-4">
+        {isStandalone() ? (
+          <p className="text-ink-soft">Die App ist installiert und funktioniert auch offline.</p>
+        ) : canInstall ? (
+          <Button icon={<Download size={19} />} onClick={install} className="w-full">
+            App installieren
+          </Button>
+        ) : isIos() ? (
+          <p className="flex items-start gap-2 text-ink-soft">
+            <Share size={18} className="mt-1 shrink-0 text-accent" />
+            Zum Installieren in Safari auf „Teilen“ tippen und „Zum Home-Bildschirm“ wählen.
+          </p>
+        ) : (
+          <p className="text-ink-soft">Über das Browser-Menü kannst du die App auf deinem Gerät installieren.</p>
+        )}
+        {info && (
+          <div className="flex items-start gap-3 rounded-2xl bg-surface-2 p-3 text-sm">
+            <HardDrive size={18} className="mt-0.5 shrink-0 text-accent" />
+            <div className="flex-1">
+              <p>
+                {mb(info.usage)} MB belegt{info.quota ? ` von ${mb(info.quota)} MB` : ''}
+              </p>
+              <p className="text-ink-soft">{info.persisted ? 'Dauerhaft gespeichert – der Browser löscht nichts automatisch.' : 'Der Browser könnte Daten bei Speichermangel löschen.'}</p>
+              {!info.persisted && (
+                <button className="mt-1 font-semibold text-accent underline-offset-4 hover:underline" onClick={() => requestPersistentStorage().then(refresh)}>
+                  Dauerhaft speichern
+                </button>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+    </Section>
   )
 }
 
@@ -140,6 +187,8 @@ export function SettingsPage() {
             />
           </div>
         </Section>
+
+        <AppSection />
 
         <Section tight title="Kategorien" hint="Umbenennen durch Antippen des Namens. Die Zahl zeigt, wie viele Rezepte die Kategorie nutzen.">
           <CategoryManager />

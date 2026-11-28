@@ -61,7 +61,7 @@ export function roundSmart(value: number, unit: string): number {
   const u = unit.trim().toLowerCase()
   if (METRIC_UNITS.has(u) && (u === 'g' || u === 'ml')) {
     if (value >= 1000) return Math.round(value / 50) * 50
-    if (value >= 250) return Math.round(value / 10) * 10
+    if (value >= 500) return Math.round(value / 10) * 10
     if (value >= 50) return Math.round(value / 5) * 5
     if (value >= 10) return Math.round(value)
     return Math.round(value * 2) / 2
